@@ -1,0 +1,90 @@
+{
+ "slots": [
+  {
+   "at": 1797696000000,
+   "time": "17:00",
+   "title": "5 Black Hole Facts That Sound Impossible",
+   "topic": "Schwarze Löcher"
+  },
+  {
+   "at": 1797717600000,
+   "time": "23:00",
+   "title": "5 Moon Facts You Never Learned In School",
+   "topic": "Mond"
+  },
+  {
+   "at": 1797757200000,
+   "time": "10:00",
+   "title": "5 Facts About The Sun That Are Hard To Believe",
+   "topic": "Sonne"
+  },
+  {
+   "at": 1797778800000,
+   "time": "16:00",
+   "title": "5 Planets In Our Solar System That Break The Rules",
+   "topic": "Seltsame Planeten"
+  },
+  {
+   "at": 1797800400000,
+   "time": "22:00",
+   "title": "5 Things Space Would Do To Your Body",
+   "topic": "Weltall & du"
+  },
+  {
+   "at": 1797832800000,
+   "time": "07:00",
+   "title": "5 Mars Facts That Sound Made Up",
+   "topic": "Mars"
+  },
+  {
+   "at": 1797854400000,
+   "time": "13:00",
+   "title": "5 Saturn Facts That Will Blow Your Mind",
+   "topic": "Saturn"
+  },
+  {
+   "at": 1797876000000,
+   "time": "19:00",
+   "title": "5 Facts About The Universe That Make You Feel Tiny",
+   "topic": "Größe des Universums"
+  },
+  {
+   "at": 1797922800000,
+   "time": "08:00",
+   "title": "5 Jupiter Facts That Are Hard To Believe",
+   "topic": "Jupiter"
+  },
+  {
+   "at": 1797944400000,
+   "time": "14:00",
+   "title": "5 Star Facts That Sound Like Science Fiction",
+   "topic": "Sterne"
+  },
+  {
+   "at": 1797966000000,
+   "time": "20:00",
+   "title": "5 Facts About Earth You Never Noticed",
+   "topic": "Erde"
+  },
+  {
+   "at": 1798020000000,
+   "time": "11:00",
+   "title": "5 Asteroid Facts That Are Way Too Close",
+   "topic": "Asteroiden"
+  },
+  {
+   "at": 1798041600000,
+   "time": "17:00",
+   "title": "5 Facts About The Deadliest Planets",
+   "topic": "Venus & Merkur"
+  },
+  {
+   "at": 1798063200000,
+   "time": "23:00",
+   "title": "5 Space Mysteries Scientists Still Cannot Explain",
+   "topic": "Rätsel des Alls"
+  }
+ ],
+ "queue_left": 25,
+ "window_min": 90
+}
