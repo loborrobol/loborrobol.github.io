@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1797696000000,
-   "time": "17:00",
-   "title": "5 Black Hole Facts That Sound Impossible",
-   "topic": "Schwarze Löcher"
-  },
-  {
    "at": 1797717600000,
    "time": "23:00",
    "title": "5 Moon Facts You Never Learned In School",
@@ -85,6 +79,6 @@
    "topic": "Rätsel des Alls"
   }
  ],
- "queue_left": 25,
+ "queue_left": 24,
  "window_min": 90
 }
