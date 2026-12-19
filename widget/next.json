@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1797717600000,
-   "time": "23:00",
-   "title": "5 Moon Facts You Never Learned In School",
-   "topic": "Mond"
-  },
-  {
    "at": 1797757200000,
    "time": "10:00",
    "title": "5 Facts About The Sun That Are Hard To Believe",
@@ -79,6 +73,6 @@
    "topic": "Rätsel des Alls"
   }
  ],
- "queue_left": 24,
+ "queue_left": 23,
  "window_min": 90
 }
