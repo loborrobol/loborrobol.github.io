@@ -1,0 +1,14 @@
+{
+ "updated": "2026-12-20 22:03",
+ "active": [
+  {
+   "id": "yt-stall-004-sun-facts.json",
+   "level": "warn",
+   "plat": "yt",
+   "title": "YouTube: 2 neue Videos bekommen kaum Aufrufe",
+   "text": "„Let's Fake The Moon Landing (It's Harder Than You Think)“ hat nach 6 Stunden 3 Aufrufe. Frühere Videos hatten zu diesem Zeitpunkt etwa 231. Auch betroffen: „5 Facts About The Sun That Are Hard To Believe“.",
+   "todo": "In YouTube Studio bei den Videos nachsehen: öffentlich? Hinweis auf Einschränkung oder Urheberrecht? Ist alles in Ordnung, Claude Bescheid sagen, dann ändern wir Hooks oder Upload-Menge.",
+   "since": "2026-12-20"
+  }
+ ]
+}
