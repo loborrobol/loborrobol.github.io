@@ -130,6 +130,20 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
      <div class="bars" id="c-split"></div></div>
    </div>
   </section>
+  <section id="hook-sec" class="pn-yt">
+   <h2>Hook und Watchtime</h2>
+   <p class="note">YouTube-Zahlen dieser Woche. TikTok gibt Watchtime über die Schnittstelle nicht heraus, in der TikTok-App findest du sie bei jedem Video unter Analysen.</p>
+   <div class="kpis" id="hook-kpis" style="margin-top:0"></div>
+   <div class="grid2" style="margin-top:16px">
+    <div class="panel"><h3>Wo steigen die Leute aus?</h3>
+     <p class="note">Anteil der Zuschauer, die an dieser Stelle des Videos noch schauen (100 % = alle, die gestartet haben)</p>
+     <div class="legend"><span><i style="background:var(--acc)"></i>Diese Woche</span><span><i style="background:#8f96c8"></i>Alle Videos bisher</span></div>
+     <div class="chart" id="c-curve"></div></div>
+    <div class="panel"><h3>Welcher Hook hält am besten?</h3>
+     <p class="note">Zuschauer, die nach 3 Sekunden noch dabei sind. Der Hook ist der erste Satz des Videos.</p>
+     <div class="bars" id="c-hooks"></div></div>
+   </div>
+  </section>
   <section id="exp-sec" hidden>
    <h2>Experimente</h2>
    <p class="note">Zwei Varianten im Vergleich, über alle Videos seit Beginn des Experiments, die mindestens 2 Tage alt sind.</p>
@@ -188,8 +202,9 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
   </section>
   <section class="grid2">
    <div class="panel pn-yt">
-    <h2>Zuschauerbindung im Verlauf</h2>
-    <p class="note">Durchschnittlich angesehener Anteil pro Woche (YouTube)</p>
+    <h2>Zuschauerbindung und Hook im Verlauf</h2>
+    <p class="note">Pro Woche, YouTube</p>
+    <div class="legend"><span><i style="background:var(--acc)"></i>Ø angesehen</span><span><i style="background:#8f96c8"></i>Nach 3 Sekunden noch dabei</span></div>
     <div class="chart" id="c-ret"></div>
    </div>
    <div class="panel">
@@ -218,7 +233,7 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
 <div class="tip" id="tip"></div>
 
 <!-- Die Pipeline schreibt echte Zahlen in data.js (window.REPORT_DATA). Fehlt die Datei, zeigt die Seite Beispieldaten. -->
-<script src="data.js?v=202612192330"></script>
+<script src="data.js?v=202612201900"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -235,6 +250,7 @@ function demo(){
  const topics=['Schwarze Löcher','Mond','Sonne','Seltsame Planeten','Mars','Saturn','Jupiter','Sterne','Erde','Asteroiden','Venus & Merkur','Rätsel des Alls','Seltsame Monde','Größe des Universums'];
  const pull={'Schwarze Löcher':2.1,'Rätsel des Alls':1.8,'Größe des Universums':1.6,'Seltsame Planeten':1.4,'Sonne':1.1,'Mars':1.0,'Seltsame Monde':1.0,'Mond':.8,'Saturn':.9,'Jupiter':.8,'Sterne':.9,'Erde':.7,'Asteroiden':1.1,'Venus & Merkur':.8};
  const voices=['Fenrir','Puck','Bella'],vret={Fenrir:58,Puck:52,Bella:61};
+ const HOOKS=[['Number one should keep you up tonight.',84],['Five space facts that sound fake but are 100% real!',79],['Did you know the Moon is running away from us?',81],['This planet rains glass sideways.',86],['Scientists still cannot explain this.',77],['Here are some facts about our solar system.',66]];
  const weeks=[];let ytF=0,ttF=0,n=0;
  for(let w=0;w<8;w++){
   const start=new Date(Date.UTC(2026,11,21+7*w));
@@ -248,7 +264,11 @@ function demo(){
     const base=(180+r()*420)*growth*pull[topic];
     const ttb={'Rätsel des Alls':1.6,'Schwarze Löcher':1.4,'Größe des Universums':.9,'Erde':.8,'Mars':1.3}[topic]||1.1;const yt=Math.round(base*(.8+r()*.6)),tt=Math.round(base*ttb*(1+r()*.9));
     videos.push({title:`${3+(n%4)} ${topic} Facts That Sound Fake`,topic,voice,date:iso(day),time:slot,
-     yt:{views:yt,likes:Math.round(yt*(.03+r()*.03)),comments:Math.round(yt*(.002+r()*.003)),shares:Math.round(yt*(.001+r()*.003)),retention:Math.round(vret[voice]+r()*14-7)},
+     hook_text:HOOKS[n%HOOKS.length][0],
+     yt:(()=>{const ret=Math.round(vret[voice]+r()*14-7),hk=Math.round(HOOKS[n%HOOKS.length][1]+r()*8-4+w*.4),end=ret*.62;
+      return{views:yt,likes:Math.round(yt*(.03+r()*.03)),comments:Math.round(yt*(.002+r()*.003)),shares:Math.round(yt*(.001+r()*.003)),retention:ret,
+      duration:68,avg_dur:Math.round(68*ret/100),watch_min:Math.round(yt*68*ret/100/60),hook:hk,
+      curve:Array.from({length:21},(_,i)=>i===0?100:Math.round((hk-(hk-end)*(i-1)/19-(i>=9?5:0))*10)/10)}})(),
      tt:{views:tt,likes:Math.round(tt*(.05+r()*.04)),comments:Math.round(tt*(.003+r()*.004)),shares:Math.round(tt*(.003+r()*.006))}});
    }
    const dv=videos.slice(-2);
@@ -347,6 +367,7 @@ function renderWeek(){
  $('findings').innerHTML=(w.findings||[]).map(f=>`<div class="find"><div class="k">${esc(f.k)}</div>${esc(f.t)}</div>`).join('');
  $('changes').innerHTML=(w.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
  renderCompare(w,p);
+ renderHooks(w);
  const tm=w.times;$('time-sec').hidden=!(tm&&(tm.yt.length||tm.tt.length));
  if(!$('time-sec').hidden){
   $('time-note').textContent='Alle Videos seit Start, die mindestens 2 Tage alt sind. Hervorgehoben ist die beste Uhrzeit mit mindestens 2 Videos.'+(tm.delay_min!=null?` Du postest auf TikTok im Schnitt ${tm.delay_min<90?tm.delay_min+' Minuten':Math.round(tm.delay_min/60)+' Stunden'} nach dem Upload.`:'');
@@ -375,13 +396,30 @@ function renderWeek(){
   bars($('c-voice'),vo.map((r,i)=>({label:`${r.k} (${vid(r.n)})`,value:pct(r.v),parts:[{v:r.v,c:i===0?'var(--acc)':'#6f76a8'}]})),100);
  }
  const cols=plat==='all'?[['YouTube',v=>fmt(v.yt.views)],['TikTok',v=>fmt(v.tt.views)],['Bindung',v=>pct(v.yt.retention)]]
-  :plat==='yt'?[['Aufrufe',v=>fmt(v.yt.views)],['Likes',v=>fmt(v.yt.likes||0)],['Kommentare',v=>fmt(v.yt.comments||0)],['Bindung',v=>pct(v.yt.retention)]]
+  :plat==='yt'?[['Aufrufe',v=>fmt(v.yt.views)],['Likes',v=>fmt(v.yt.likes||0)],['Kommentare',v=>fmt(v.yt.comments||0)],['Ø Dauer',v=>v.yt.avg_dur!=null?dec(v.yt.avg_dur)+' s':'–'],['Nach 3 Sek.',v=>pct(v.yt.hook)],['Bindung',v=>pct(v.yt.retention)]]
   :[['Aufrufe',v=>fmt(v.tt.views)],['Likes',v=>fmt(v.tt.likes||0)],['Kommentare',v=>fmt(v.tt.comments||0)],['Shares',v=>fmt(v.tt.shares||0)]];
  $('t-videos').innerHTML=`<thead><tr><th>Video</th><th>Tag</th><th>Stimme</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>`+
   w.videos.map(v=>`<tr><td>${/^https:\/\//.test(v.url||'')?`<a href="${esc(v.url)}">${esc(v.title)}</a>`:esc(v.title)}</td><td>${esc(dd(v.date))} ${esc(v.time||'')}</td><td>${esc(v.voice)}</td>${cols.map(c=>`<td>${esc(c[1](v))}</td>`).join('')}</tr>`).join('')+'</tbody>';
  $('weeksel').value=cur;$('prev').disabled=cur===0;$('next').disabled=cur===W.length-1;
 }
 
+function curveAvg(vs){const c=vs.map(v=>v.yt.curve).filter(Boolean);return c.length?Array.from({length:21},(_,i)=>sum(c,x=>x[i])/c.length):null}
+function renderHooks(w){
+ const V=w.videos,has=V.some(v=>v.yt.avg_dur!=null||v.yt.hook!=null||v.yt.curve);
+ $('hook-sec').hidden=!has;if(!has)return;
+ const mins=sum(V,v=>v.yt.watch_min||0),durs=V.filter(v=>v.yt.avg_dur!=null);
+ const k=[['Ø Wiedergabedauer',durs.length?`${dec(avg(durs,v=>v.yt.avg_dur))} s`:'–',durs.length?`von ${dec(avg(durs,v=>v.yt.duration))} s Videolänge`:''],
+  ['Ø angesehen',pct(avg(V,v=>v.yt.retention)),''],
+  ['Watchtime',mins>=120?`${dec(mins/60)} Std.`:`${fmt(mins)} Min.`,'alle Videos der Woche'],
+  ['Nach 3 Sek. noch dabei',pct(avg(V,v=>v.yt.hook)),'Stärke des Hooks']];
+ if(V.some(v=>v.yt.engaged!=null))k.push(['Nicht weggewischt',pct(avg(V,v=>v.yt.engaged)),'Shorts-Aufrufe, die angeschaut wurden']);
+ $('hook-kpis').innerHTML=k.map(([l,v,d])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div>${d?`<div class="d flat">${esc(d)}</div>`:''}</div>`).join('');
+ const cw=curveAvg(V),ca=curveAvg(W.slice(0,cur+1).flatMap(x=>x.videos));
+ if(cw){lineChart($('c-curve'),Array.from({length:21},(_,i)=>`${i*5} %`),[{name:'Diese Woche',color:'var(--acc)',data:cw},...(ca?[{name:'Alle Videos bisher',color:'#8f96c8',data:ca}]:[])],v=>pct(v),l=>`bei ${l} des Videos`)}
+ else $('c-curve').innerHTML='<p class="note">YouTube liefert die Zuschauerkurve erst 1 bis 3 Tage nach dem Upload.</p>';
+ const hs=V.filter(v=>v.yt.hook!=null&&v.hook_text).sort((a,b)=>b.yt.hook-a.yt.hook);
+ bars($('c-hooks'),hs.map((v,i)=>({label:`„${v.hook_text}“`,value:pct(v.yt.hook),tip:v.hook_text,parts:[{v:v.yt.hook,c:i===0?'var(--acc)':i===hs.length-1&&hs.length>2?'var(--yt)':'#6f76a8'}]})),100);
+}
 function renderCompare(w,p){
  $('cmp-sec').hidden=plat!=='all';if(plat!=='all')return;
  const t=totals(w),V=w.videos,n=V.length||1;
@@ -421,7 +459,7 @@ function renderLong(){
   :[['Follower',fmt(last.followers.tt)],['Aufrufe gesamt',fmt(totalV)],['Aufrufe pro Video',fmt(totalV/Math.max(1,nv))],['Shares gesamt',fmt(sum(allV,v=>v.tt.shares||0))]]);
  lineChart($('c-weekly'),L,ks().map(k=>({...SER[k],data:T.map(t=>t[k])})));
  lineChart($('c-followers'),L,ks().map(k=>({...SER[k],data:W.map(w=>w.followers[k])})));
- if(plat!=='tt')lineChart($('c-ret'),L,[{name:'Bindung',color:'var(--acc)',data:T.map(t=>t.ret)}],v=>pct(v));
+ if(plat!=='tt')lineChart($('c-ret'),L,[{name:'Ø angesehen',color:'var(--acc)',data:T.map(t=>t.ret)},{name:'Nach 3 Sekunden',color:'#8f96c8',data:W.map(w=>avg(w.videos,v=>v.yt.hook))}],v=>pct(v));
  const g=[['yt','YouTube: 1.000 Abonnenten',last.followers.yt,1000],['tt','TikTok: 10.000 Follower',last.followers.tt,10000],['tt','TikTok: 100.000 Aufrufe in 30 Tagen',sum(W.slice(-4),w=>totals(w).tt),100000]].filter(x=>ks().includes(x[0]));
  bars($('c-goals'),g.map(([,l,v,m])=>({label:l,value:`${fmt(v)} von ${fmt(m)}`,parts:[{v:Math.min(v,m)/m,c:'var(--acc)'},{v:Math.max(0,m-v)/m,c:'#2a2f52'}]})),1);
  const tp=byKey(allV,v=>v.topic,vv).sort((a,b)=>b.v-a.v);
