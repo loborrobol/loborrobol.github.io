@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1797757200000,
-   "time": "10:00",
-   "title": "5 Facts About The Sun That Are Hard To Believe",
-   "topic": "Sonne"
-  },
-  {
    "at": 1797778800000,
    "time": "16:00",
    "title": "5 Moon Landing Myths, Fact Checked",
@@ -91,8 +85,17 @@
    "topic": "Space travel"
   }
  ],
- "queue_left": 24,
+ "queue_left": 23,
  "window_min": 90,
- "todos": [],
- "updated": 1797755503215
+ "todos": [
+  {
+   "kind": "tiktok",
+   "since": 1797757440000,
+   "due_min": 60,
+   "topic": "Sonne",
+   "title": "5 Facts About The Sun That Are Hard To Believe",
+   "url": "https://www.tiktok.com/"
+  }
+ ],
+ "updated": 1797757470899
 }
