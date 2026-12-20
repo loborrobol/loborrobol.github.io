@@ -63,6 +63,11 @@ section{padding:26px 0;border-bottom:1px solid var(--line)}
 .findings{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .find{background:var(--card);border-radius:14px;padding:14px 16px}
 .find .k{font-size:13px;font-weight:600;color:var(--acc);margin-bottom:4px}
+.alerts{display:grid;gap:10px}
+.alert{background:var(--card);border-radius:14px;padding:14px 16px;border-left:4px solid var(--acc)}
+.alert.warn{border-left-color:var(--bad)}.alert.idea{border-left-color:var(--good)}
+.alert .k{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:4px}
+.alert p{margin:6px 0 0}.alert .todo{color:var(--ink2)}
 .changes{margin:12px 0 0;padding-left:20px}
 .changes li{margin:6px 0}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -112,6 +117,11 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
 
 <main class="wrap">
  <div id="view-woche">
+  <section id="alert-sec" hidden>
+   <h2>Auffälligkeiten</h2>
+   <p class="note">Automatisch erkannt, nach jedem Upload geprüft. Jede steht auch auf deiner To-do-Liste.</p>
+   <div class="alerts" id="alerts"></div>
+  </section>
   <section>
    <h2>Was ich gelernt habe und was ich ändere</h2>
    <p class="note">Automatische Auswertung der Woche. Die Änderungen gelten für die Skripte der nächsten Woche.</p>
@@ -126,7 +136,7 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
      <div class="legend" style="margin-top:8px"><span><i style="background:var(--yt)"></i>YouTube</span><span><i style="background:var(--tt)"></i>TikTok</span></div>
      <div class="bars" id="c-cmp"></div></div>
     <div class="panel"><h3>Welches Thema läuft wo besser?</h3>
-     <p class="note">Anteil der Aufrufe je Plattform, alle Videos bis zu dieser Woche. Die erste Zeile ist der Durchschnitt: Liegt ein Thema deutlich darüber, läuft es auf TikTok besser, darunter auf YouTube.</p>
+     <p class="note">Aufrufe pro Video auf YouTube und TikTok im Verhältnis, alle Videos bis zu dieser Woche. Nur Themen, die auf beiden Plattformen liefen. Die erste Zeile ist der Durchschnitt: Liegt ein Thema deutlich darüber, läuft es auf TikTok besser, darunter auf YouTube.</p>
      <div class="bars" id="c-split"></div></div>
    </div>
   </section>
@@ -215,7 +225,7 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
   </section>
   <section>
    <h2>Themen über alle Wochen</h2>
-   <p class="note">Durchschnittliche Aufrufe pro Video seit Start</p>
+   <p class="note" id="alltopics-note">Durchschnittliche Aufrufe pro Video seit Start</p>
    <div class="bars" id="c-alltopics"></div>
   </section>
  </div>
@@ -233,7 +243,7 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
 <div class="tip" id="tip"></div>
 
 <!-- Die Pipeline schreibt echte Zahlen in data.js (window.REPORT_DATA). Fehlt die Datei, zeigt die Seite Beispieldaten. -->
-<script src="data.js?v=202612201900"></script>
+<script src="data.js?v=202612202330"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -290,11 +300,14 @@ function demo(){
    variants:[{label:'Mit Aufruf',n:21,views:3510,comments:6.8,shares:4.1,retention:58.2},{label:'Ohne Aufruf',n:20,views:3380,comments:4.9,shares:2.8,retention:58.9}]}];
   wk.changes=[`Videos zu „${t[0].k}“ und „${t[1].k}“ kommen in der Warteschlange nach vorne.`,`Wenn ich neue Skripte schreibe, nehme ich mehr davon und weniger „${t[t.length-1].k}“.`,`${vo[0].k} spricht ab jetzt etwa 45 % der Videos, ${vo[2].k} nur noch etwa 22 %.`];
  }
- return {demo:true,weeks};
+ return {demo:true,weeks,alerts:[
+  {id:'yt-stall-x',level:'warn',plat:'yt',since:'2027-02-13',title:'YouTube: 2 neue Videos bekommen kaum Aufrufe',text:'„5 Sonne Facts That Sound Fake“ hat nach 9 Stunden 4 Aufrufe. Frühere Videos hatten zu diesem Zeitpunkt etwa 640.',todo:'In YouTube Studio bei den Videos nachsehen: öffentlich? Hinweis auf Einschränkung oder Urheberrecht? Ist alles in Ordnung, Claude Bescheid sagen.'},
+  {id:'yt-dropoff-9',level:'idea',plat:'yt',since:'2027-02-12',title:'YouTube: Viele steigen bei Sekunde 31 bis 34 aus',text:'Bei 6 von 8 Videos fällt die Zuschauerkurve an derselben Stelle am stärksten (45 bis 50 % der Länge). Oft ist das ein Übergang zwischen zwei Fakten.',todo:'Claude Bescheid sagen, dann bauen neue Skripte an dieser Stelle einen stärkeren Übergang ein.'}]};
 }
 function byKey(a,kf,vf){const m={};for(const x of a){const v=vf(x);if(v!=null)(m[kf(x)]??=[]).push(v)}return Object.entries(m).map(([k,v])=>({k,v:v.reduce((s,x)=>s+x,0)/v.length,n:v.length}))}
 
 const DATA=window.REPORT_DATA||demo();
+let ALERTS=DATA.alerts||[];
 const W=DATA.weeks;
 const totals=w=>({yt:w.views?w.views.yt:sum(w.videos,v=>v.yt.views),tt:w.views?w.views.tt:sum(w.videos,v=>v.tt.views),likes:sum(w.videos,v=>v.yt.likes+v.tt.likes),ret:avg(w.videos,v=>v.yt.retention)});
 $('demo').hidden=!DATA.demo;
@@ -309,6 +322,7 @@ function lineChart(host,labels,series,fmtY=fmt,tipLabel=l=>l){
  svg.setAttribute('aria-label',series.map(s=>s.name+': '+s.data.map(fmtY).join(', ')).join('; '));
  const draw=()=>{
   const w=svg.clientWidth,h=240,p={l:46,r:12,t:10,b:26},iw=w-p.l-p.r,ih=h-p.t-p.b;
+  if(iw<=0)return; // versteckt, wird beim Einblenden neu gezeichnet
   const max=Math.max(...series.flatMap(s=>s.data).filter(v=>v!=null))*1.1||1;
   const step=10**Math.floor(Math.log10(max/4)),tick=[1,2,2.5,5,10].map(m=>m*step).find(t=>max/t<=5);
   const X=i=>p.l+(labels.length<2?iw/2:i*iw/(labels.length-1)),Y=v=>p.t+ih-v/max*ih;
@@ -348,18 +362,39 @@ const fo=w=>w?sum(ks(),k=>w.followers[k]||0):0;
 const dec=n=>n==null||isNaN(n)?'–':n.toLocaleString('de-DE',{maximumFractionDigits:1});
 const per1k=(a,b)=>b?a/b*1000:null;
 const vid=n=>`${n} ${n===1?'Video':'Videos'}`;
+// Seit 20.12. geht nur 1 Video pro Tag zu YouTube: Durchschnitte zählen je Plattform nur Videos, die dort liefen.
+const isOn=(v,k)=>v.on?!!v.on[k]:k==='yt'?!!v.url||(v.yt.views||0)>0:(v.tt.views||0)>0;
+const onK=(vs,k)=>vs.filter(v=>isOn(v,k));
+const posted=vs=>plat==='all'?vs:onK(vs,plat);
+const pmean=(vs,k)=>{const o=onK(vs,k);return o.length?sum(o,v=>v[k].views||0)/o.length:null};
+function perVid(vs,base){return sum(ks(),k=>{const m=pmean(vs,k);return m!=null?m:(base&&base[k])||0})}
+function topicAvg(vs){
+ const base={yt:pmean(vs,'yt'),tt:pmean(vs,'tt')},g={};
+ for(const v of posted(vs))(g[v.topic]??=[]).push(v);
+ return Object.entries(g).map(([k,a])=>{const miss=ks().filter(q=>!onK(a,q).length);
+  return{k,v:perVid(a,base),n:a.length,tip:ks().map(q=>{const o=onK(a,q);return `${PL[q]}: ${o.length?`Ø ${fmt(pmean(a,q))} (${vid(o.length)})`:'kein Video, Durchschnitt angesetzt'}`}).join(' · '),miss}}).sort((a,b)=>b.v-a.v);
+}
+const cell=(k,f)=>v=>isOn(v,k)?f(v):'–';
 
 /* ---------- Ansichten ---------- */
 let cur=W.length-1;
 const delta=(a,b)=>{if(b==null||!b)return'<span class="flat">erste Woche</span>';const d=(a-b)/b*100;const c=Math.abs(d)<1?'flat':d>0?'up':'down';return`<span class="${c}">${d>0?'▲':d<0?'▼':'■'} ${Math.abs(Math.round(d))} % zur Vorwoche</span>`};
 const kpiHtml=a=>a.map(([l,v,d])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div>${d?`<div class="d">${d}</div>`:''}</div>`).join('');
 
+const LV={warn:'Warnung',idea:'Idee',info:'Hinweis'};
+function renderAlerts(){
+ const a=cur===W.length-1?ALERTS.filter(x=>plat==='all'||x.plat===plat||!PL[x.plat]):[];
+ $('alert-sec').hidden=!a.length;
+ $('alerts').innerHTML=a.map(x=>`<div class="alert ${x.level==='warn'?'warn':x.level==='idea'?'idea':''}"><div class="k">${esc(LV[x.level]||'Hinweis')} · ${esc(x.plat==='yt'?'YouTube':x.plat==='tt'?'TikTok':'Beide')}${x.since?` · seit ${esc(dd(x.since))}`:''}</div><b>${esc(x.title)}</b><p>${esc(x.text)}</p>${x.todo?`<p class="todo"><b>Was tun:</b> ${esc(x.todo)}</p>`:''}</div>`).join('');
+}
 function renderWeek(){
  const w=W[cur],p=W[cur-1],t=totals(w),pt=p&&totals(p);
+ renderAlerts();
  const views=wv(w),pviews=p?wv(p):null,nf=fo(w)-fo(p),pnf=p?fo(p)-fo(W[cur-2]):null;
  const best=[...w.videos].sort((a,b)=>vv(b)-vv(a));
  $('headline').textContent=p?`${fmt(views)} Aufrufe${onP()}, ${views>=pviews?'mehr':'weniger'} als letzte Woche`:`${fmt(views)} Aufrufe${onP()} in der ersten Woche`;
- $('lede').textContent=`${w.id}, ${dd(w.start)} bis ${dd(w.end)} · ${vid(w.videos.length)} gepostet.`+(best[0]?` Bestes Video${onP()}: „${best[0].title}“ mit ${fmt(vv(best[0]))} Aufrufen.`:'');
+ const nY=onK(w.videos,'yt').length,nP=posted(w.videos).length;
+ $('lede').textContent=`${w.id}, ${dd(w.start)} bis ${dd(w.end)} · ${vid(nP)}${onP()} gepostet${plat==='all'&&nY<nP?`, ${nY} davon auch auf YouTube`:''}.`+(best[0]?` Bestes Video${onP()}: „${best[0].title}“ mit ${fmt(vv(best[0]))} Aufrufen.`:'');
  const likes=sum(w.videos,v=>vm(v,'likes')),plikes=p?sum(p.videos,v=>vm(v,'likes')):null;
  const third=plat==='tt'?['Shares',fmt(sum(w.videos,v=>v.tt.shares||0)),delta(sum(w.videos,v=>v.tt.shares||0),p?sum(p.videos,v=>v.tt.shares||0):null)]
   :[plat==='all'?'Zuschauerbindung (YouTube)':'Zuschauerbindung',pct(t.ret),pt&&t.ret!=null&&pt.ret!=null?`<span class="${t.ret>=pt.ret?'up':'down'}">${t.ret>=pt.ret?'▲':'▼'} ${Math.abs(Math.round(t.ret-pt.ret))} Punkte</span>`:'<span class="flat">erste Woche</span>'];
@@ -383,23 +418,24 @@ function renderWeek(){
  const days=['So','Mo','Di','Mi','Do','Fr','Sa'];
  lineChart($('c-daily'),w.daily.map(d=>days[new Date(d.date).getUTCDay()]),ks().map(k=>({...SER[k],data:w.daily.map(d=>d[k])})),fmt,(l,i)=>`${l}, ${dd(w.daily[i].date)}`);
  bars($('c-top'),best.slice(0,5).map(v=>({label:v.title,value:fmt(vv(v)),tip:`YouTube ${fmt(v.yt.views)} · TikTok ${fmt(v.tt.views)}`,parts:ks().map(k=>({v:v[k].views,c:SER[k].color}))})));
- $('topic-note').textContent=`Durchschnittliche Aufrufe pro Video dieser Woche${plat==='all'?', beide Plattformen':on()}. Videos vom Wochenende hatten noch wenig Zeit.`;
- const tp=byKey(w.videos,v=>v.topic,vv).sort((a,b)=>b.v-a.v);
- bars($('c-topic'),tp.map((r,i)=>({label:r.k,value:fmt(r.v),parts:[{v:r.v,c:i===0?'var(--acc)':'#6f76a8'}]})));
+ $('topic-note').textContent=plat==='all'?'Durchschnittliche Aufrufe pro Video dieser Woche: YouTube-Schnitt plus TikTok-Schnitt, jeweils nur Videos, die dort liefen. Lief ein Thema nicht auf YouTube, zählt dort der Wochenschnitt (mit * markiert). Videos vom Wochenende hatten noch wenig Zeit.'
+  :`Durchschnittliche Aufrufe pro Video dieser Woche${on()}, nur Videos, die dort liefen. Videos vom Wochenende hatten noch wenig Zeit.`;
+ const tp=topicAvg(w.videos);
+ bars($('c-topic'),tp.map((r,i)=>({label:`${r.k}${r.miss.length?' *':''}`,value:fmt(r.v),tip:r.tip,parts:[{v:r.v,c:i===0?'var(--acc)':'#6f76a8'}]})));
  if(plat==='tt'){
   $('voice-h').textContent='Welche Stimme kommt an?';$('voice-note').textContent='Durchschnittliche Aufrufe pro Video auf TikTok. TikTok gibt keine Zuschauerbindung heraus.';
-  const vo=byKey(w.videos,v=>v.voice,v=>v.tt.views).sort((a,b)=>b.v-a.v);
+  const vo=byKey(onK(w.videos,'tt'),v=>v.voice,v=>v.tt.views).sort((a,b)=>b.v-a.v);
   bars($('c-voice'),vo.map((r,i)=>({label:`${r.k} (${vid(r.n)})`,value:fmt(r.v),parts:[{v:r.v,c:i===0?'var(--acc)':'#6f76a8'}]})));
  }else{
   $('voice-h').textContent='Welche Stimme hält die Leute?';$('voice-note').textContent='Durchschnittlich angesehener Anteil des Videos (YouTube)';
   const vo=byKey(w.videos,v=>v.voice,v=>v.yt.retention).sort((a,b)=>b.v-a.v);
   bars($('c-voice'),vo.map((r,i)=>({label:`${r.k} (${vid(r.n)})`,value:pct(r.v),parts:[{v:r.v,c:i===0?'var(--acc)':'#6f76a8'}]})),100);
  }
- const cols=plat==='all'?[['YouTube',v=>fmt(v.yt.views)],['TikTok',v=>fmt(v.tt.views)],['Bindung',v=>pct(v.yt.retention)]]
+ const cols=(plat==='all'?[['YouTube',v=>fmt(v.yt.views),'yt'],['TikTok',v=>fmt(v.tt.views),'tt'],['Bindung',v=>pct(v.yt.retention),'yt']]
   :plat==='yt'?[['Aufrufe',v=>fmt(v.yt.views)],['Likes',v=>fmt(v.yt.likes||0)],['Kommentare',v=>fmt(v.yt.comments||0)],['Ø Dauer',v=>v.yt.avg_dur!=null?dec(v.yt.avg_dur)+' s':'–'],['Nach 3 Sek.',v=>pct(v.yt.hook)],['Bindung',v=>pct(v.yt.retention)]]
-  :[['Aufrufe',v=>fmt(v.tt.views)],['Likes',v=>fmt(v.tt.likes||0)],['Kommentare',v=>fmt(v.tt.comments||0)],['Shares',v=>fmt(v.tt.shares||0)]];
+  :[['Aufrufe',v=>fmt(v.tt.views)],['Likes',v=>fmt(v.tt.likes||0)],['Kommentare',v=>fmt(v.tt.comments||0)],['Shares',v=>fmt(v.tt.shares||0)]]).map(([l,f,k])=>[l,cell(k||plat,f)]);
  $('t-videos').innerHTML=`<thead><tr><th>Video</th><th>Tag</th><th>Stimme</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>`+
-  w.videos.map(v=>`<tr><td>${/^https:\/\//.test(v.url||'')?`<a href="${esc(v.url)}">${esc(v.title)}</a>`:esc(v.title)}</td><td>${esc(dd(v.date))} ${esc(v.time||'')}</td><td>${esc(v.voice)}</td>${cols.map(c=>`<td>${esc(c[1](v))}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  (plat==='yt'?onK(w.videos,'yt'):w.videos).map(v=>`<tr><td>${/^https:\/\//.test(v.url||'')?`<a href="${esc(v.url)}">${esc(v.title)}</a>`:esc(v.title)}</td><td>${esc(dd(v.date))} ${esc(v.time||'')}</td><td>${esc(v.voice)}</td>${cols.map(c=>`<td>${esc(c[1](v))}</td>`).join('')}</tr>`).join('')+'</tbody>';
  $('weeksel').value=cur;$('prev').disabled=cur===0;$('next').disabled=cur===W.length-1;
 }
 
@@ -422,23 +458,23 @@ function renderHooks(w){
 }
 function renderCompare(w,p){
  $('cmp-sec').hidden=plat!=='all';if(plat!=='all')return;
- const t=totals(w),V=w.videos,n=V.length||1;
- const m=k=>({views:t[k],per:sum(V,v=>v[k].views)/n,likes:per1k(sum(V,v=>v[k].likes||0),sum(V,v=>v[k].views)),comments:per1k(sum(V,v=>v[k].comments||0),sum(V,v=>v[k].views)),shares:per1k(sum(V,v=>v[k].shares||0),sum(V,v=>v[k].views)),fol:(w.followers[k]||0)-(p?p.followers[k]||0:0)});
+ const t=totals(w),V=w.videos;
+ const m=k=>({views:t[k],n:onK(V,k).length,per:pmean(V,k),likes:per1k(sum(V,v=>v[k].likes||0),sum(V,v=>v[k].views)),comments:per1k(sum(V,v=>v[k].comments||0),sum(V,v=>v[k].views)),shares:per1k(sum(V,v=>v[k].shares||0),sum(V,v=>v[k].views)),fol:(w.followers[k]||0)-(p?p.followers[k]||0:0)});
  const a={yt:m('yt'),tt:m('tt')};
- const rows=[['Aufrufe diese Woche','views',fmt],['Aufrufe pro Video','per',fmt],['Likes pro 1.000 Aufrufe','likes',dec],['Kommentare pro 1.000 Aufrufe','comments',dec],['Shares pro 1.000 Aufrufe','shares',dec],['Neue Follower','fol',fmt]];
+ const rows=[['Aufrufe diese Woche','views',fmt],['Videos gepostet','n',fmt],['Aufrufe pro Video','per',fmt],['Likes pro 1.000 Aufrufe','likes',dec],['Kommentare pro 1.000 Aufrufe','comments',dec],['Shares pro 1.000 Aufrufe','shares',dec],['Neue Follower','fol',fmt]];
  $('c-cmp').innerHTML=rows.map(([l,k,f])=>{const mx=Math.max(a.yt[k]||0,a.tt[k]||0)||1;return `<div><div class="abl">${l}</div>`+['yt','tt'].map(q=>`<div class="ab"><i style="width:${(a[q][k]||0)/mx*78}%;background:${SER[q].color}"></i><span>${esc(f(a[q][k]))}</span></div>`).join('')+'</div>'}).join('');
- // Themen: Anteil TikTok an den Aufrufen, alle Videos bis zu dieser Woche
- const all=W.slice(0,cur+1).flatMap(x=>x.videos),tot=sum(all,v=>v.yt.views+v.tt.views);
- const s0=tot?sum(all,v=>v.tt.views)/tot:null,g={};
- for(const v of all){const e=(g[v.topic]??={k:v.topic,yt:0,tt:0,n:0});e.yt+=v.yt.views;e.tt+=v.tt.views;e.n++}
- const tps=Object.values(g).filter(e=>e.yt+e.tt>0).map(e=>({...e,s:e.tt/(e.yt+e.tt)})).sort((x,y)=>y.s-x.s);
+ // Themen: Anteil TikTok an den Aufrufen pro Video (je Plattform nur Videos, die dort liefen), alle Videos bis zu dieser Woche
+ const all=W.slice(0,cur+1).flatMap(x=>x.videos),my=pmean(all,'yt'),mt=pmean(all,'tt');
+ const s0=my!=null&&mt!=null&&my+mt>0?mt/(my+mt):null,g={};
+ for(const v of all)(g[v.topic]??=[]).push(v);
+ const tps=Object.entries(g).map(([k,a])=>({k,yt:pmean(a,'yt'),tt:pmean(a,'tt'),n:a.length})).filter(e=>e.yt!=null&&e.tt!=null&&e.yt+e.tt>0).map(e=>({...e,s:e.tt/(e.yt+e.tt)})).sort((x,y)=>y.s-x.s);
  const split=(label,yt,tt,note)=>{const sm=yt+tt||1;return{h:`<div class="bar"><div class="t"><span>${esc(label)}</span><span>${esc(note)}</span></div><div class="split"><i style="width:${yt/sm*100}%;background:var(--yt)"></i><i style="width:${tt/sm*100}%;background:var(--tt)"></i></div></div>`}};
  $('c-split').innerHTML=s0==null?'<p class="note">Noch keine Aufrufe.</p>':[split('Durchschnitt',1-s0,s0,`TikTok ${pct(s0*100)}`),...tps.map(e=>split(`${e.k} (${vid(e.n)})`,e.yt,e.tt,`TikTok ${pct(e.s*100)}`))].map(x=>x.h).join('');
  // Fazit
  let txt='';
  if(s0!=null){
-  const big=a.tt.views>=a.yt.views?'TikTok':'YouTube',r=Math.max(a.tt.views,a.yt.views)/Math.max(1,Math.min(a.tt.views,a.yt.views));
-  txt=`Diese Woche bringt ${big} ${r>=1.15?dec(r)+'-mal so viele Aufrufe wie '+(big==='TikTok'?'YouTube':'TikTok'):'etwa gleich viele Aufrufe wie '+(big==='TikTok'?'YouTube':'TikTok')}.`;
+  const py=a.yt.per||0,pt=a.tt.per||0,big=pt>=py?'TikTok':'YouTube',r=Math.max(pt,py)/Math.max(1,Math.min(pt,py)),oth=big==='TikTok'?'YouTube':'TikTok';
+  txt=`Pro Video bringt ${big} diese Woche ${r>=1.15?dec(r)+'-mal so viele Aufrufe wie '+oth:'etwa gleich viele Aufrufe wie '+oth}.`+(a.yt.n!==a.tt.n?` Gezählt sind nur Videos, die dort liefen (${a.yt.n} auf YouTube, ${a.tt.n} auf TikTok).`:'');
   const lk=a.tt.likes!=null&&a.yt.likes!=null?(a.tt.likes>a.yt.likes?'TikTok':'YouTube'):null;
   if(lk)txt+=` Pro Aufruf gibt es auf ${lk} mehr Likes.`;
   const ttB=tps.filter(e=>e.n>=2&&e.s>=s0+.08).map(e=>`„${e.k}“`).slice(0,2),ytB=tps.filter(e=>e.n>=2&&e.s<=s0-.08).map(e=>`„${e.k}“`).reverse().slice(0,2);
@@ -449,28 +485,29 @@ function renderCompare(w,p){
 }
 
 function renderLong(){
- const L=W.map(w=>w.id),T=W.map(totals),last=W[W.length-1],nv=sum(W,w=>w.videos.length);
+ const L=W.map(w=>w.id),T=W.map(totals),last=W[W.length-1],nv=sum(W,w=>posted(w.videos).length);
  const wk=T.map(t=>sum(ks(),k=>t[k])),totalV=sum(wk,x=>x);
  $('headline').textContent=`${fmt(totalV)} Aufrufe${onP()} seit dem Start`;
- $('lede').textContent=`${W.length} Wochen, ${vid(nv)}. Die Aufrufe pro Woche${onP()} sind von ${fmt(wk[0])} auf ${fmt(wk[wk.length-1])} ${wk[wk.length-1]>=wk[0]?'gestiegen':'gesunken'}.`;
- const allV=W.flatMap(w=>w.videos);
- $('kpis').innerHTML=kpiHtml(plat==='all'?[['YouTube-Abonnenten',fmt(last.followers.yt)],['TikTok-Follower',fmt(last.followers.tt)],['Aufrufe pro Video (Schnitt)',fmt(totalV/Math.max(1,nv))],['Videos gepostet',String(nv)]]
-  :plat==='yt'?[['Abonnenten',fmt(last.followers.yt)],['Aufrufe gesamt',fmt(totalV)],['Aufrufe pro Video',fmt(totalV/Math.max(1,nv))],['Zuschauerbindung (Schnitt)',pct(avg(allV,v=>v.yt.retention))]]
-  :[['Follower',fmt(last.followers.tt)],['Aufrufe gesamt',fmt(totalV)],['Aufrufe pro Video',fmt(totalV/Math.max(1,nv))],['Shares gesamt',fmt(sum(allV,v=>v.tt.shares||0))]]);
+ $('lede').textContent=W.length<2?`1 Woche, ${vid(nv)}. Ab der zweiten Woche siehst du hier den Verlauf.`:`${W.length} Wochen, ${vid(nv)}. Die Aufrufe pro Woche${onP()} sind von ${fmt(wk[0])} auf ${fmt(wk[wk.length-1])} ${wk[wk.length-1]>=wk[0]?'gestiegen':'gesunken'}.`;
+ const allV=W.flatMap(w=>w.videos),pv=fmt(perVid(allV));
+ $('kpis').innerHTML=kpiHtml(plat==='all'?[['YouTube-Abonnenten',fmt(last.followers.yt)],['TikTok-Follower',fmt(last.followers.tt)],['Aufrufe pro Video (YouTube + TikTok)',pv],['Videos gepostet',String(nv)]]
+  :plat==='yt'?[['Abonnenten',fmt(last.followers.yt)],['Aufrufe gesamt',fmt(totalV)],['Aufrufe pro Video',pv],['Zuschauerbindung (Schnitt)',pct(avg(allV,v=>v.yt.retention))]]
+  :[['Follower',fmt(last.followers.tt)],['Aufrufe gesamt',fmt(totalV)],['Aufrufe pro Video',pv],['Shares gesamt',fmt(sum(allV,v=>v.tt.shares||0))]]);
  lineChart($('c-weekly'),L,ks().map(k=>({...SER[k],data:T.map(t=>t[k])})));
  lineChart($('c-followers'),L,ks().map(k=>({...SER[k],data:W.map(w=>w.followers[k])})));
  if(plat!=='tt')lineChart($('c-ret'),L,[{name:'Ø angesehen',color:'var(--acc)',data:T.map(t=>t.ret)},{name:'Nach 3 Sekunden',color:'#8f96c8',data:W.map(w=>avg(w.videos,v=>v.yt.hook))}],v=>pct(v));
  const g=[['yt','YouTube: 1.000 Abonnenten',last.followers.yt,1000],['tt','TikTok: 10.000 Follower',last.followers.tt,10000],['tt','TikTok: 100.000 Aufrufe in 30 Tagen',sum(W.slice(-4),w=>totals(w).tt),100000]].filter(x=>ks().includes(x[0]));
  bars($('c-goals'),g.map(([,l,v,m])=>({label:l,value:`${fmt(v)} von ${fmt(m)}`,parts:[{v:Math.min(v,m)/m,c:'var(--acc)'},{v:Math.max(0,m-v)/m,c:'#2a2f52'}]})),1);
- const tp=byKey(allV,v=>v.topic,vv).sort((a,b)=>b.v-a.v);
- bars($('c-alltopics'),tp.map((r,i)=>({label:`${r.k} (${vid(r.n)})`,value:fmt(r.v),parts:[{v:r.v,c:i<3?'var(--acc)':'#6f76a8'}]})));
+ $('alltopics-note').textContent=`Durchschnittliche Aufrufe pro Video seit Start${plat==='all'?': YouTube-Schnitt plus TikTok-Schnitt, jeweils nur Videos, die dort liefen. * = lief nicht auf YouTube, dort zählt der Gesamtschnitt.':on()+'.'}`;
+ const tp=topicAvg(allV);
+ bars($('c-alltopics'),tp.map((r,i)=>({label:`${r.k} (${vid(r.n)})${r.miss.length?' *':''}`,value:fmt(r.v),tip:r.tip,parts:[{v:r.v,c:i<3?'var(--acc)':'#6f76a8'}]})));
 }
 function renderArchive(){
  $('headline').textContent='Alle Wochenberichte';
  $('lede').textContent=`${W.length} Berichte, der neueste zuerst.${plat==='all'?'':' Zahlen'+on()+'.'}`;$('kpis').innerHTML='';
  const retCol=plat!=='tt';
  $('t-archive').innerHTML=`<thead><tr><th>Woche</th><th>Zeitraum</th><th>Aufrufe</th><th>Neue Follower</th>${retCol?'<th>Bindung</th>':''}<th>Bestes Thema</th></tr></thead><tbody>`+
-  W.map((w,i)=>{const t=totals(w),nf=fo(w)-fo(W[i-1]),bt=byKey(w.videos,v=>v.topic,vv).sort((a,b)=>b.v-a.v)[0]||{k:'–'};
+  W.map((w,i)=>{const t=totals(w),nf=fo(w)-fo(W[i-1]),bt=topicAvg(w.videos)[0]||{k:'–'};
    return`<tr data-i="${i}" tabindex="0"><td>${esc(w.id)}</td><td>${esc(dd(w.start))}–${esc(dd(w.end))}</td><td>${fmt(wv(w))}</td><td>${fmt(nf)}</td>${retCol?`<td>${pct(t.ret)}</td>`:''}<td>${esc(bt.k)}</td></tr>`}).reverse().join('')+'</tbody>';
 }
 function setPlat(pl){
@@ -496,6 +533,8 @@ function route(){
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 $('foot').textContent=DATA.demo?'Entwurf: Alle Zahlen sind Beispiele. Ab dem ersten Sonntag mit echten Daten füllt die Pipeline diese Seite selbst.':`Stand: ${DATA.updated||''}. Daten von YouTube Analytics und TikTok.`;
 route();
+// Auffälligkeiten werden nach jedem Upload neu geprüft: die aktuelle Liste kommt aus alerts.json
+if(location.protocol.startsWith('http'))fetch('alerts.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.active)){ALERTS=j.active;if(!$('view-woche').hidden)renderAlerts()}}).catch(()=>{});
 }
 </script>
 </body>
