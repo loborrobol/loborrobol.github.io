@@ -1,86 +1,89 @@
 {
  "slots": [
   {
-   "at": 1797800400000,
-   "time": "22:00",
-   "title": "5 Planets In Our Solar System That Break The Rules",
-   "topic": "Seltsame Planeten"
-  },
-  {
    "at": 1797832800000,
    "time": "07:00",
-   "title": "5 Things Space Would Do To Your Body",
+   "title": "What Space Would Really Do To Your Body",
    "topic": "Weltall & du"
   },
   {
    "at": 1797854400000,
    "time": "13:00",
-   "title": "5 Mars Facts That Sound Made Up",
+   "title": "Mars Facts That Sound Made Up (But Aren't)",
    "topic": "Mars"
   },
   {
    "at": 1797876000000,
    "time": "19:00",
-   "title": "5 Saturn Facts That Will Blow Your Mind",
+   "title": "Saturn Is Hiding Something Under The Ice",
    "topic": "Saturn"
   },
   {
    "at": 1797922800000,
    "time": "08:00",
-   "title": "5 Facts About The Universe That Make You Feel Tiny",
+   "title": "The Universe Is Way Bigger Than You Think",
    "topic": "Größe des Universums"
   },
   {
    "at": 1797944400000,
    "time": "14:00",
-   "title": "5 Jupiter Facts That Are Hard To Believe",
+   "title": "Jupiter Is Even Bigger Than You Think",
    "topic": "Jupiter"
   },
   {
    "at": 1797966000000,
    "time": "20:00",
-   "title": "5 Star Facts That Sound Like Science Fiction",
+   "title": "Stars That Sound Like Science Fiction",
    "topic": "Sterne"
   },
   {
    "at": 1798020000000,
    "time": "11:00",
-   "title": "5 Facts About Earth You Never Noticed",
+   "title": "16 Sunrises A Day And Other Earth Facts You Never Noticed",
    "topic": "Erde"
   },
   {
    "at": 1798041600000,
    "time": "17:00",
-   "title": "5 Asteroid Facts That Are Way Too Close",
+   "title": "Asteroids That Came Way Too Close",
    "topic": "Asteroiden"
   },
   {
    "at": 1798063200000,
    "time": "23:00",
-   "title": "5 Facts About The Deadliest Planets",
+   "title": "How Long Would You Survive On Venus?",
    "topic": "Venus & Merkur"
   },
   {
    "at": 1798102800000,
    "time": "10:00",
-   "title": "5 Space Mysteries Scientists Still Cannot Explain",
+   "title": "Space Mysteries Scientists Still Can't Explain",
    "topic": "Rätsel des Alls"
   },
   {
    "at": 1798124400000,
    "time": "16:00",
-   "title": "5 Moons That Are Stranger Than Planets",
+   "title": "Moons That Are Stranger Than Planets",
    "topic": "Seltsame Monde"
   },
   {
    "at": 1798146000000,
    "time": "22:00",
-   "title": "5 Space Travel Facts That Sound Impossible",
+   "title": "What Space Travel Does To Your Heart",
    "topic": "Space travel"
   }
  ],
- "queue_left": 22,
+ "queue_left": 21,
  "window_min": 90,
- "todos": [],
- "updated": 1797793212376
+ "todos": [
+  {
+   "kind": "tiktok",
+   "since": 1797800580000,
+   "due_min": 60,
+   "topic": "Seltsame Planeten",
+   "title": "5 Planets In Our Solar System That Break The Rules",
+   "url": "https://www.tiktok.com/"
+  }
+ ],
+ "updated": 1797800686786
 }
