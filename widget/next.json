@@ -87,15 +87,6 @@
  ],
  "queue_left": 23,
  "window_min": 90,
- "todos": [
-  {
-   "kind": "tiktok",
-   "since": 1797757440000,
-   "due_min": 60,
-   "topic": "Sonne",
-   "title": "5 Facts About The Sun That Are Hard To Believe",
-   "url": "https://www.tiktok.com/"
-  }
- ],
- "updated": 1797757470899
+ "todos": [],
+ "updated": 1797760807898
 }
