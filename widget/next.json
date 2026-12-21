@@ -87,15 +87,6 @@
  ],
  "queue_left": 20,
  "window_min": 90,
- "todos": [
-  {
-   "kind": "tiktok",
-   "since": 1797832980000,
-   "due_min": 60,
-   "topic": "Weltall & du",
-   "title": "What Space Would Really Do To Your Body",
-   "url": "https://www.tiktok.com/"
-  }
- ],
- "updated": 1797833045444
+ "todos": [],
+ "updated": 1797836408416
 }
