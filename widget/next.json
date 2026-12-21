@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1797832800000,
-   "time": "07:00",
-   "title": "What Space Would Really Do To Your Body",
-   "topic": "Weltall & du"
-  },
-  {
    "at": 1797854400000,
    "time": "13:00",
    "title": "Mars Facts That Sound Made Up (But Aren't)",
@@ -71,10 +65,37 @@
    "time": "22:00",
    "title": "What Space Travel Does To Your Heart",
    "topic": "Space travel"
+  },
+  {
+   "at": 1798178400000,
+   "time": "07:00",
+   "title": "Our Galaxy Is On A Collision Course",
+   "topic": "Galaxy"
+  },
+  {
+   "at": 1798200000000,
+   "time": "13:00",
+   "title": "Pluto Is Not As Boring As You Think",
+   "topic": "Pluto"
+  },
+  {
+   "at": 1798221600000,
+   "time": "19:00",
+   "title": "Time In Space Will Break Your Brain",
+   "topic": "Time in space"
   }
  ],
- "queue_left": 21,
+ "queue_left": 20,
  "window_min": 90,
- "todos": [],
- "updated": 1797804009722
+ "todos": [
+  {
+   "kind": "tiktok",
+   "since": 1797832980000,
+   "due_min": 60,
+   "topic": "Weltall & du",
+   "title": "What Space Would Really Do To Your Body",
+   "url": "https://www.tiktok.com/"
+  }
+ ],
+ "updated": 1797833045444
 }
