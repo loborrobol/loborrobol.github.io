@@ -83,14 +83,6 @@
  "window_min": 90,
  "todos": [
   {
-   "kind": "tiktok",
-   "since": 1797855180000,
-   "due_min": 60,
-   "topic": "Mars",
-   "title": "Mars Facts That Sound Made Up (But Aren't)",
-   "url": "https://www.tiktok.com/"
-  },
-  {
    "kind": "comment",
    "where": "auf TikTok",
    "since": 1797838646000,
@@ -99,5 +91,5 @@
    "url": "https://www.tiktok.com/"
   }
  ],
- "updated": 1797855247046
+ "updated": 1797861613224
 }
