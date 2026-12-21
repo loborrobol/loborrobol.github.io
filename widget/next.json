@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1797854400000,
-   "time": "13:00",
-   "title": "Mars Facts That Sound Made Up (But Aren't)",
-   "topic": "Mars"
-  },
-  {
    "at": 1797876000000,
    "time": "19:00",
    "title": "Saturn Is Hiding Something Under The Ice",
@@ -85,9 +79,17 @@
    "topic": "Time in space"
   }
  ],
- "queue_left": 20,
+ "queue_left": 19,
  "window_min": 90,
  "todos": [
+  {
+   "kind": "tiktok",
+   "since": 1797855180000,
+   "due_min": 60,
+   "topic": "Mars",
+   "title": "Mars Facts That Sound Made Up (But Aren't)",
+   "url": "https://www.tiktok.com/"
+  },
   {
    "kind": "comment",
    "where": "auf TikTok",
@@ -97,5 +99,5 @@
    "url": "https://www.tiktok.com/"
   }
  ],
- "updated": 1797840012561
+ "updated": 1797855247046
 }
