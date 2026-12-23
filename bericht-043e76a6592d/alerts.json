@@ -1,14 +1,23 @@
 {
- "updated": "2026-12-21 13:13",
+ "updated": "2026-12-23 20:39",
  "active": [
   {
-   "id": "yt-stall-004-sun-facts.json",
+   "id": "yt-drop-2026-12-23",
    "level": "warn",
    "plat": "yt",
-   "title": "YouTube: 2 neue Videos bekommen kaum Aufrufe",
-   "text": "„Let's Fake The Moon Landing (It's Harder Than You Think)“ hat nach 21 Stunden 4 Aufrufe. Frühere Videos hatten zu diesem Zeitpunkt etwa 813. Auch betroffen: „5 Facts About The Sun That Are Hard To Believe“.",
-   "todo": "In YouTube Studio bei den Videos nachsehen: öffentlich? Hinweis auf Einschränkung oder Urheberrecht? Ist alles in Ordnung, Claude Bescheid sagen, dann ändern wir Hooks oder Upload-Menge.",
-   "since": "2026-12-20"
+   "title": "YouTube: Aufrufe eingebrochen",
+   "text": "In den letzten 24 Stunden kamen 24 Aufrufe dazu, in den 3 Tagen davor im Schnitt 921 pro Tag.",
+   "todo": "In YouTube Studio nachsehen, ob es einen Hinweis zum Kanal gibt (Verwarnung, Einschränkung). Ist alles in Ordnung, Claude Bescheid sagen.",
+   "since": "2026-12-23"
+  },
+  {
+   "id": "tt-drop-2026-12-23",
+   "level": "warn",
+   "plat": "tt",
+   "title": "TikTok: Aufrufe eingebrochen",
+   "text": "In den letzten 24 Stunden kamen 270 Aufrufe dazu, in den 3 Tagen davor im Schnitt 1.408 pro Tag.",
+   "todo": "In der TikTok-App nachsehen, ob es einen Hinweis zum Kanal gibt (Verwarnung, Einschränkung). Ist alles in Ordnung, Claude Bescheid sagen.",
+   "since": "2026-12-23"
   }
  ]
 }
