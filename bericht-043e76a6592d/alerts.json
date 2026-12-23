@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-23 20:47",
+ "updated": "2026-12-23 23:03",
  "active": [
   {
    "id": "yt-drop-2026-12-23",
    "level": "warn",
    "plat": "yt",
    "title": "YouTube: Aufrufe eingebrochen",
-   "text": "In den letzten 24 Stunden kamen 24 Aufrufe dazu, in den 3 Tagen davor im Schnitt 914 pro Tag.",
+   "text": "In den letzten 24 Stunden kamen 255 Aufrufe dazu, in den 3 Tagen davor im Schnitt 793 pro Tag.",
    "todo": "In YouTube Studio nachsehen, ob es einen Hinweis zum Kanal gibt (Verwarnung, Einschränkung). Ist alles in Ordnung, Claude Bescheid sagen.",
    "since": "2026-12-23"
   },
@@ -15,7 +15,7 @@
    "level": "warn",
    "plat": "tt",
    "title": "TikTok: Aufrufe eingebrochen",
-   "text": "In den letzten 24 Stunden kamen 269 Aufrufe dazu, in den 3 Tagen davor im Schnitt 1.404 pro Tag.",
+   "text": "In den letzten 24 Stunden kamen 243 Aufrufe dazu, in den 3 Tagen davor im Schnitt 1.333 pro Tag.",
    "todo": "In der TikTok-App nachsehen, ob es einen Hinweis zum Kanal gibt (Verwarnung, Einschränkung). Ist alles in Ordnung, Claude Bescheid sagen.",
    "since": "2026-12-23"
   }
