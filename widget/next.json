@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1798146000000,
-   "time": "22:00",
-   "title": "16 Sunrises A Day And Other Earth Facts You Never Noticed",
-   "topic": "Erde"
-  },
-  {
    "at": 1798178400000,
    "time": "07:00",
    "title": "Asteroids That Came Way Too Close",
@@ -79,8 +73,17 @@
    "topic": "Left on the moon"
   }
  ],
- "queue_left": 15,
+ "queue_left": 14,
  "window_min": 90,
- "todos": [],
- "updated": 1798142413491
+ "todos": [
+  {
+   "kind": "tiktok",
+   "since": 1798146300000,
+   "due_min": 60,
+   "topic": "Erde",
+   "title": "16 Sunrises A Day And Other Earth Facts You Never Noticed",
+   "url": "https://www.tiktok.com/"
+  }
+ ],
+ "updated": 1798146336602
 }
