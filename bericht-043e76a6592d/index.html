@@ -150,7 +150,7 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
      <div class="legend"><span><i style="background:var(--acc)"></i>Diese Woche</span><span><i style="background:#8f96c8"></i>Alle Videos bisher</span></div>
      <div class="chart" id="c-curve"></div></div>
     <div class="panel"><h3>Welcher Hook hält am besten?</h3>
-     <p class="note">Zuschauer, die nach 3 Sekunden noch dabei sind. Der Hook ist der erste Satz des Videos.</p>
+     <p class="note">Anteil der Shorts-Aufrufe, die nicht gleich weggewischt wurden. Der Hook ist der erste Satz des Videos.</p>
      <div class="bars" id="c-hooks"></div></div>
    </div>
   </section>
@@ -214,7 +214,7 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
    <div class="panel pn-yt">
     <h2>Zuschauerbindung und Hook im Verlauf</h2>
     <p class="note">Pro Woche, YouTube</p>
-    <div class="legend"><span><i style="background:var(--acc)"></i>Ø angesehen</span><span><i style="background:#8f96c8"></i>Nach 3 Sekunden noch dabei</span></div>
+    <div class="legend"><span><i style="background:var(--acc)"></i>Ø angesehen</span><span><i style="background:#8f96c8"></i>Nicht weggewischt (Hook)</span></div>
     <div class="chart" id="c-ret"></div>
    </div>
    <div class="panel">
@@ -243,7 +243,7 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
 <div class="tip" id="tip"></div>
 
 <!-- Die Pipeline schreibt echte Zahlen in data.js (window.REPORT_DATA). Fehlt die Datei, zeigt die Seite Beispieldaten. -->
-<script src="data.js?v=202612232330"></script>
+<script src="data.js?v=202612242330"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -432,7 +432,7 @@ function renderWeek(){
   bars($('c-voice'),vo.map((r,i)=>({label:`${r.k} (${vid(r.n)})`,value:pct(r.v),parts:[{v:r.v,c:i===0?'var(--acc)':'#6f76a8'}]})),100);
  }
  const cols=(plat==='all'?[['YouTube',v=>fmt(v.yt.views),'yt'],['TikTok',v=>fmt(v.tt.views),'tt'],['Bindung',v=>pct(v.yt.retention),'yt']]
-  :plat==='yt'?[['Aufrufe',v=>fmt(v.yt.views)],['Likes',v=>fmt(v.yt.likes||0)],['Kommentare',v=>fmt(v.yt.comments||0)],['Ø Dauer',v=>v.yt.avg_dur!=null?dec(v.yt.avg_dur)+' s':'–'],['Nach 3 Sek.',v=>pct(v.yt.hook)],['Bindung',v=>pct(v.yt.retention)]]
+  :plat==='yt'?[['Aufrufe',v=>fmt(v.yt.views)],['Likes',v=>fmt(v.yt.likes||0)],['Kommentare',v=>fmt(v.yt.comments||0)],['Ø Dauer',v=>v.yt.avg_dur!=null?dec(v.yt.avg_dur)+' s':'–'],['Hook',v=>pct(v.yt.hook)],['Bindung',v=>pct(v.yt.retention)]]
   :[['Aufrufe',v=>fmt(v.tt.views)],['Likes',v=>fmt(v.tt.likes||0)],['Kommentare',v=>fmt(v.tt.comments||0)],['Shares',v=>fmt(v.tt.shares||0)]]).map(([l,f,k])=>[l,cell(k||plat,f)]);
  $('t-videos').innerHTML=`<thead><tr><th>Video</th><th>Tag</th><th>Stimme</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>`+
   (plat==='yt'?onK(w.videos,'yt'):w.videos).map(v=>`<tr><td>${/^https:\/\//.test(v.url||'')?`<a href="${esc(v.url)}">${esc(v.title)}</a>`:esc(v.title)}</td><td>${esc(dd(v.date))} ${esc(v.time||'')}</td><td>${esc(v.voice)}</td>${cols.map(c=>`<td>${esc(c[1](v))}</td>`).join('')}</tr>`).join('')+'</tbody>';
@@ -447,8 +447,7 @@ function renderHooks(w){
  const k=[['Ø Wiedergabedauer',durs.length?`${dec(avg(durs,v=>v.yt.avg_dur))} s`:'–',durs.length?`von ${dec(avg(durs,v=>v.yt.duration))} s Videolänge`:''],
   ['Ø angesehen',pct(avg(V,v=>v.yt.retention)),''],
   ['Watchtime',mins>=120?`${dec(mins/60)} Std.`:`${fmt(mins)} Min.`,'alle Videos der Woche'],
-  ['Nach 3 Sek. noch dabei',pct(avg(V,v=>v.yt.hook)),'Stärke des Hooks']];
- if(V.some(v=>v.yt.engaged!=null))k.push(['Nicht weggewischt',pct(avg(V,v=>v.yt.engaged)),'Shorts-Aufrufe, die angeschaut wurden']);
+  ['Nicht weggewischt',pct(avg(V,v=>v.yt.hook)),'Stärke des Hooks']];
  $('hook-kpis').innerHTML=k.map(([l,v,d])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div>${d?`<div class="d flat">${esc(d)}</div>`:''}</div>`).join('');
  const cw=curveAvg(V),ca=curveAvg(W.slice(0,cur+1).flatMap(x=>x.videos));
  if(cw){lineChart($('c-curve'),Array.from({length:21},(_,i)=>`${i*5} %`),[{name:'Diese Woche',color:'var(--acc)',data:cw},...(ca?[{name:'Alle Videos bisher',color:'#8f96c8',data:ca}]:[])],v=>pct(v),l=>`bei ${l} des Videos`)}
@@ -495,7 +494,7 @@ function renderLong(){
   :[['Follower',fmt(last.followers.tt)],['Aufrufe gesamt',fmt(totalV)],['Aufrufe pro Video',pv],['Shares gesamt',fmt(sum(allV,v=>v.tt.shares||0))]]);
  lineChart($('c-weekly'),L,ks().map(k=>({...SER[k],data:T.map(t=>t[k])})));
  lineChart($('c-followers'),L,ks().map(k=>({...SER[k],data:W.map(w=>w.followers[k])})));
- if(plat!=='tt')lineChart($('c-ret'),L,[{name:'Ø angesehen',color:'var(--acc)',data:T.map(t=>t.ret)},{name:'Nach 3 Sekunden',color:'#8f96c8',data:W.map(w=>avg(w.videos,v=>v.yt.hook))}],v=>pct(v));
+ if(plat!=='tt')lineChart($('c-ret'),L,[{name:'Ø angesehen',color:'var(--acc)',data:T.map(t=>t.ret)},{name:'Nicht weggewischt',color:'#8f96c8',data:W.map(w=>avg(w.videos,v=>v.yt.hook))}],v=>pct(v));
  const g=[['yt','YouTube: 1.000 Abonnenten',last.followers.yt,1000],['tt','TikTok: 10.000 Follower',last.followers.tt,10000],['tt','TikTok: 100.000 Aufrufe in 30 Tagen',sum(W.slice(-4),w=>totals(w).tt),100000]].filter(x=>ks().includes(x[0]));
  bars($('c-goals'),g.map(([,l,v,m])=>({label:l,value:`${fmt(v)} von ${fmt(m)}`,parts:[{v:Math.min(v,m)/m,c:'var(--acc)'},{v:Math.max(0,m-v)/m,c:'#2a2f52'}]})),1);
  $('alltopics-note').textContent=`Durchschnittliche Aufrufe pro Video seit Start${plat==='all'?': YouTube-Schnitt plus TikTok-Schnitt, jeweils nur Videos, die dort liefen. * = lief nicht auf YouTube, dort zählt der Gesamtschnitt.':on()+'.'}`;
