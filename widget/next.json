@@ -75,15 +75,6 @@
  ],
  "queue_left": 14,
  "window_min": 90,
- "todos": [
-  {
-   "kind": "tiktok",
-   "since": 1798146300000,
-   "due_min": 60,
-   "topic": "Erde",
-   "title": "16 Sunrises A Day And Other Earth Facts You Never Noticed",
-   "url": "https://www.tiktok.com/"
-  }
- ],
- "updated": 1798146336602
+ "todos": [],
+ "updated": 1798149613547
 }
