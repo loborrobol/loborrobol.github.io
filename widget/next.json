@@ -1,1 +1,111 @@
-{"slots": [{"at": 1798124400000, "time": "16:00", "title": "Stars That Sound Like Science Fiction", "topic": "Sterne"}, {"at": 1798146000000, "time": "22:00", "title": "16 Sunrises A Day And Other Earth Facts You Never Noticed", "topic": "Erde"}, {"at": 1798178400000, "time": "07:00", "title": "Asteroids That Came Way Too Close", "topic": "Asteroiden"}, {"at": 1798200000000, "time": "13:00", "title": "How Long Would You Survive On Venus?", "topic": "Venus & Merkur"}, {"at": 1798221600000, "time": "19:00", "title": "Space Mysteries Scientists Still Can't Explain", "topic": "Rätsel des Alls"}, {"at": 1798268400000, "time": "08:00", "title": "Moons That Are Stranger Than Planets", "topic": "Seltsame Monde"}, {"at": 1798290000000, "time": "14:00", "title": "What Space Travel Does To Your Heart", "topic": "Space travel"}, {"at": 1798311600000, "time": "20:00", "title": "Our Galaxy Is On A Collision Course", "topic": "Galaxy"}, {"at": 1798365600000, "time": "11:00", "title": "Pluto Is Not As Boring As You Think", "topic": "Pluto"}, {"at": 1798387200000, "time": "17:00", "title": "Time In Space Will Break Your Brain", "topic": "Time in space"}, {"at": 1798408800000, "time": "23:00", "title": "Alien Planets That Should Not Exist", "topic": "Extreme exoplanets"}, {"at": 1798448400000, "time": "10:00", "title": "Solar Storms Could Switch Off The Lights", "topic": "Solar storms"}, {"at": 1798470000000, "time": "16:00", "title": "Neutron Stars Sound Fake, But They're Real", "topic": "Neutron stars"}, {"at": 1798491600000, "time": "22:00", "title": "Weird Things Astronauts Left On The Moon", "topic": "Left on the moon"}], "queue_left": 16, "window_min": 90, "todos": [], "updated": 1798110011242}
+{
+ "slots": [
+  {
+   "at": 1798146000000,
+   "time": "22:00",
+   "title": "16 Sunrises A Day And Other Earth Facts You Never Noticed",
+   "topic": "Erde"
+  },
+  {
+   "at": 1798178400000,
+   "time": "07:00",
+   "title": "Asteroids That Came Way Too Close",
+   "topic": "Asteroiden"
+  },
+  {
+   "at": 1798200000000,
+   "time": "13:00",
+   "title": "How Long Would You Survive On Venus?",
+   "topic": "Venus & Merkur"
+  },
+  {
+   "at": 1798221600000,
+   "time": "19:00",
+   "title": "Space Mysteries Scientists Still Can't Explain",
+   "topic": "Rätsel des Alls"
+  },
+  {
+   "at": 1798268400000,
+   "time": "08:00",
+   "title": "Moons That Are Stranger Than Planets",
+   "topic": "Seltsame Monde"
+  },
+  {
+   "at": 1798290000000,
+   "time": "14:00",
+   "title": "What Space Travel Does To Your Heart",
+   "topic": "Space travel"
+  },
+  {
+   "at": 1798311600000,
+   "time": "20:00",
+   "title": "Our Galaxy Is On A Collision Course",
+   "topic": "Galaxy"
+  },
+  {
+   "at": 1798365600000,
+   "time": "11:00",
+   "title": "Pluto Is Not As Boring As You Think",
+   "topic": "Pluto"
+  },
+  {
+   "at": 1798387200000,
+   "time": "17:00",
+   "title": "Time In Space Will Break Your Brain",
+   "topic": "Time in space"
+  },
+  {
+   "at": 1798408800000,
+   "time": "23:00",
+   "title": "Alien Planets That Should Not Exist",
+   "topic": "Extreme exoplanets"
+  },
+  {
+   "at": 1798448400000,
+   "time": "10:00",
+   "title": "Solar Storms Could Switch Off The Lights",
+   "topic": "Solar storms"
+  },
+  {
+   "at": 1798470000000,
+   "time": "16:00",
+   "title": "Neutron Stars Sound Fake, But They're Real",
+   "topic": "Neutron stars"
+  },
+  {
+   "at": 1798491600000,
+   "time": "22:00",
+   "title": "Weird Things Astronauts Left On The Moon",
+   "topic": "Left on the moon"
+  }
+ ],
+ "queue_left": 15,
+ "window_min": 90,
+ "todos": [
+  {
+   "kind": "tiktok",
+   "since": 1798063380000,
+   "due_min": 60,
+   "topic": "Größe des Universums",
+   "title": "The Universe Is Way Bigger Than You Think",
+   "url": "https://www.tiktok.com/"
+  },
+  {
+   "kind": "comment",
+   "where": "auf YouTube",
+   "since": 1798059614000,
+   "due_min": 360,
+   "count": 1,
+   "url": "https://studio.youtube.com/channel/UCbNwoY2AoLJ3YMjpLxN640A/comments/inbox"
+  },
+  {
+   "kind": "tiktok",
+   "since": 1798124640000,
+   "due_min": 60,
+   "topic": "Sterne",
+   "title": "Stars That Sound Like Science Fiction",
+   "url": "https://www.tiktok.com/"
+  }
+ ],
+ "updated": 1798124680634
+}
