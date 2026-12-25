@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1798221600000,
-   "time": "19:00",
-   "title": "Space Mysteries Scientists Still Can't Explain",
-   "topic": "Rätsel des Alls"
-  },
-  {
    "at": 1798268400000,
    "time": "08:00",
    "title": "Moons That Are Stranger Than Planets",
@@ -79,7 +73,7 @@
    "topic": null
   }
  ],
- "queue_left": 12,
+ "queue_left": 11,
  "window_min": 90,
  "todos": [
   {
@@ -89,7 +83,15 @@
    "due_min": 360,
    "count": 1,
    "url": "https://www.tiktok.com/"
+  },
+  {
+   "kind": "tiktok",
+   "since": 1798221900000,
+   "due_min": 60,
+   "topic": "Rätsel des Alls",
+   "title": "Space Mysteries Scientists Still Can't Explain",
+   "url": "https://www.tiktok.com/"
   }
  ],
- "updated": 1798218013707
+ "updated": 1798221917089
 }
