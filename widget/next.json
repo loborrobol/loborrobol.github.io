@@ -95,15 +95,7 @@
    "due_min": 360,
    "count": 1,
    "url": "https://www.tiktok.com/"
-  },
-  {
-   "kind": "tiktok",
-   "since": 1798178640000,
-   "due_min": 60,
-   "topic": "Asteroiden",
-   "title": "Asteroids That Came Way Too Close",
-   "url": "https://www.tiktok.com/"
   }
  ],
- "updated": 1798178686572
+ "updated": 1798185613745
 }
