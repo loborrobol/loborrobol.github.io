@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1798178400000,
-   "time": "07:00",
-   "title": "Asteroids That Came Way Too Close",
-   "topic": "Asteroiden"
-  },
-  {
    "at": 1798200000000,
    "time": "13:00",
    "title": "How Long Would You Survive On Venus?",
@@ -71,10 +65,45 @@
    "time": "22:00",
    "title": "Weird Things Astronauts Left On The Moon",
    "topic": "Left on the moon"
+  },
+  {
+   "at": 1798524000000,
+   "time": "07:00",
+   "title": "The Water You Drink Might Be Older Than The Sun",
+   "topic": "Water in space"
+  },
+  {
+   "at": 1798545600000,
+   "time": "13:00",
+   "title": "Gravity Is Way Weirder Than You Think",
+   "topic": "Gravity"
+  },
+  {
+   "at": 1798567200000,
+   "time": "19:00",
+   "title": null,
+   "topic": null
   }
  ],
- "queue_left": 14,
+ "queue_left": 13,
  "window_min": 90,
- "todos": [],
- "updated": 1798149613547
+ "todos": [
+  {
+   "kind": "comment",
+   "where": "auf TikTok",
+   "since": 1798157910000,
+   "due_min": 360,
+   "count": 1,
+   "url": "https://www.tiktok.com/"
+  },
+  {
+   "kind": "tiktok",
+   "since": 1798178640000,
+   "due_min": 60,
+   "topic": "Asteroiden",
+   "title": "Asteroids That Came Way Too Close",
+   "url": "https://www.tiktok.com/"
+  }
+ ],
+ "updated": 1798178686572
 }
