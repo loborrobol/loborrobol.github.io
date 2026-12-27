@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 17:04",
+ "updated": "2026-12-27 19:00",
  "active": [
   {
    "id": "stats-yt",
@@ -15,7 +15,7 @@
    "level": "warn",
    "plat": "yt",
    "title": "YouTube: 2 neue Videos bekommen kaum Aufrufe",
-   "text": "„Our Galaxy Is On A Collision Course“ hat nach 19 Stunden 0 Aufrufe. Frühere Videos hatten zu diesem Zeitpunkt etwa 739. Auch betroffen: „Space Mysteries Scientists Still Can't Explain“.",
+   "text": "„Our Galaxy Is On A Collision Course“ hat nach 21 Stunden 0 Aufrufe. Frühere Videos hatten zu diesem Zeitpunkt etwa 790. Auch betroffen: „Space Mysteries Scientists Still Can't Explain“.",
    "todo": "In YouTube Studio bei den Videos nachsehen: öffentlich? Hinweis auf Einschränkung oder Urheberrecht? Ist alles in Ordnung, Claude Bescheid sagen, dann ändern wir Hooks oder Upload-Menge.",
    "since": "2026-12-26"
   }
