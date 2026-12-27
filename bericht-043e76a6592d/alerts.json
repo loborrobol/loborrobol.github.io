@@ -1,23 +1,14 @@
 {
- "updated": "2026-12-27 19:00",
+ "updated": "2026-12-27 19:48",
  "active": [
   {
-   "id": "stats-yt",
-   "level": "warn",
+   "id": "yt-dropoff-2",
+   "level": "idea",
    "plat": "yt",
-   "title": "YouTube-Statistik fehlt",
-   "text": "YouTube liefert seit mehreren Abrufen keine Zahlen. Meist ist die Anmeldung abgelaufen.",
-   "todo": "bericht_einrichten.bat auf dem PC starten und dich neu anmelden.",
-   "since": "2026-12-27"
-  },
-  {
-   "id": "yt-stall-011-star-facts.json",
-   "level": "warn",
-   "plat": "yt",
-   "title": "YouTube: 2 neue Videos bekommen kaum Aufrufe",
-   "text": "„Our Galaxy Is On A Collision Course“ hat nach 21 Stunden 0 Aufrufe. Frühere Videos hatten zu diesem Zeitpunkt etwa 790. Auch betroffen: „Space Mysteries Scientists Still Can't Explain“.",
-   "todo": "In YouTube Studio bei den Videos nachsehen: öffentlich? Hinweis auf Einschränkung oder Urheberrecht? Ist alles in Ordnung, Claude Bescheid sagen, dann ändern wir Hooks oder Upload-Menge.",
-   "since": "2026-12-26"
+   "title": "YouTube: Viele steigen bei Sekunde 7 bis 11 aus",
+   "text": "Bei 4 von 5 Videos fällt die Zuschauerkurve an derselben Stelle am stärksten (10 bis 15 % der Länge). Oft ist das ein Übergang zwischen zwei Fakten.",
+   "todo": "Claude Bescheid sagen, dann bauen neue Skripte an dieser Stelle einen stärkeren Übergang ein (z. B. eine Frage oder „aber es wird noch schlimmer“).",
+   "since": "2026-12-25"
   }
  ]
 }
