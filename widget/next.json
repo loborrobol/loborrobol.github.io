@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1798488000000,
-   "time": "21:00",
-   "title": "Solar Storms Could Switch Off The Lights",
-   "topic": "Solar storms"
-  },
-  {
    "at": 1798549200000,
    "time": "14:00",
    "title": "This Black Hole Is Singing",
@@ -55,7 +49,7 @@
    "topic": "Was wäre wenn"
   }
  ],
- "queue_left": 18,
+ "queue_left": 17,
  "window_min": 90,
  "todos": [
   {
@@ -73,7 +67,15 @@
    "due_min": 360,
    "count": 1,
    "url": "https://www.tiktok.com/"
+  },
+  {
+   "kind": "tiktok",
+   "since": 1798488480000,
+   "due_min": 60,
+   "topic": "Solar storms",
+   "title": "Solar Storms Could Switch Off The Lights",
+   "url": "https://www.tiktok.com/"
   }
  ],
- "updated": 1798480818670
+ "updated": 1798488512147
 }
