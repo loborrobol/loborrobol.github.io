@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1798470000000,
-   "time": "16:00",
-   "title": "Alien Planets That Should Not Exist",
-   "topic": "Extreme exoplanets"
-  },
-  {
    "at": 1798488000000,
    "time": "21:00",
    "title": "Solar Storms Could Switch Off The Lights",
@@ -61,7 +55,7 @@
    "topic": "Was wäre wenn"
   }
  ],
- "queue_left": 19,
+ "queue_left": 18,
  "window_min": 90,
  "todos": [
   {
@@ -79,7 +73,15 @@
    "due_min": 360,
    "count": 1,
    "url": "https://www.tiktok.com/"
+  },
+  {
+   "kind": "tiktok",
+   "since": 1798470300000,
+   "due_min": 60,
+   "topic": "Extreme exoplanets",
+   "title": "Alien Planets That Should Not Exist",
+   "url": "https://www.tiktok.com/"
   }
  ],
- "updated": 1798466418204
+ "updated": 1798470379564
 }
