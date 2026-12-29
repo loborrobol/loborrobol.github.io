@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1798549200000,
-   "time": "14:00",
-   "title": "This Black Hole Is Singing",
-   "topic": "Schwarze Löcher"
-  },
-  {
    "at": 1798581600000,
    "time": "23:00",
    "title": "Neutron Stars Sound Fake, But They're Real",
@@ -61,7 +55,7 @@
    "topic": "Schwarze Löcher"
   }
  ],
- "queue_left": 17,
+ "queue_left": 16,
  "window_min": 90,
  "todos": [
   {
@@ -81,5 +75,5 @@
    "url": "https://www.tiktok.com/"
   }
  ],
- "updated": 1798535034983
+ "updated": 1798565855389
 }
