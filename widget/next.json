@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1798581600000,
-   "time": "23:00",
-   "title": "Neutron Stars Sound Fake, But They're Real",
-   "topic": "Neutron stars"
-  },
-  {
    "at": 1798650000000,
    "time": "18:00",
    "title": "The Water You Drink Might Be Older Than The Sun",
@@ -55,7 +49,7 @@
    "topic": "Schwarze Löcher"
   }
  ],
- "queue_left": 16,
+ "queue_left": 15,
  "window_min": 90,
  "todos": [
   {
@@ -73,7 +67,15 @@
    "due_min": 360,
    "count": 1,
    "url": "https://www.tiktok.com/"
+  },
+  {
+   "kind": "tiktok",
+   "since": 1798581960000,
+   "due_min": 60,
+   "topic": "Neutron stars",
+   "title": "Neutron Stars Sound Fake, But They're Real",
+   "url": "https://www.tiktok.com/"
   }
  ],
- "updated": 1798578017325
+ "updated": 1798582071546
 }
