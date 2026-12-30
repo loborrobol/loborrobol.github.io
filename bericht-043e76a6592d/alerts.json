@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-29 23:30",
+ "updated": "2026-12-30 18:07",
  "active": [
-  {
-   "id": "tt-drop-2026-12-29",
-   "level": "warn",
-   "plat": "tt",
-   "title": "TikTok: Aufrufe eingebrochen",
-   "text": "In den letzten 24 Stunden kamen 79 Aufrufe dazu, in den 3 Tagen davor im Schnitt 493 pro Tag.",
-   "todo": "In der TikTok-App nachsehen, ob es einen Hinweis zum Kanal gibt (Verwarnung, Einschränkung). Ist alles in Ordnung, Claude Bescheid sagen.",
-   "since": "2026-12-29"
-  },
   {
    "id": "yt-ret-2026-53",
    "level": "warn",
