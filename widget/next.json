@@ -47,35 +47,22 @@
    "time": "23:00",
    "title": "What If The Sun Became A Black Hole?",
    "topic": "Schwarze Löcher"
+  },
+  {
+   "at": 1798981200000,
+   "time": "14:00",
+   "title": "Space Myths Almost Everyone Believes",
+   "topic": "Weltraum-Mythen"
+  },
+  {
+   "at": 1799002800000,
+   "time": "20:00",
+   "title": "An Eclipse Once Stopped A War",
+   "topic": "Himmelsgeschichten"
   }
  ],
  "queue_left": 15,
  "window_min": 90,
- "todos": [
-  {
-   "kind": "comment",
-   "where": "auf YouTube",
-   "since": 1798328090000,
-   "due_min": 360,
-   "count": 1,
-   "url": "https://studio.youtube.com/channel/UCbNwoY2AoLJ3YMjpLxN640A/comments/inbox"
-  },
-  {
-   "kind": "comment",
-   "where": "auf TikTok",
-   "since": 1798330366000,
-   "due_min": 360,
-   "count": 1,
-   "url": "https://www.tiktok.com/"
-  },
-  {
-   "kind": "tiktok",
-   "since": 1798581960000,
-   "due_min": 60,
-   "topic": "Neutron stars",
-   "title": "Neutron Stars Sound Fake, But They're Real",
-   "url": "https://www.tiktok.com/"
-  }
- ],
- "updated": 1798582071546
+ "todos": [],
+ "updated": 1798610692199
 }
