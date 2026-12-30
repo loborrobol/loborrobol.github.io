@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1798650000000,
-   "time": "18:00",
-   "title": "The Water You Drink Might Be Older Than The Sun",
-   "topic": "Water in space"
-  },
-  {
    "at": 1798657200000,
    "time": "20:00",
    "title": "Gravity Is Way Weirder Than You Think",
@@ -61,8 +55,8 @@
    "topic": "Himmelsgeschichten"
   }
  ],
- "queue_left": 15,
+ "queue_left": 14,
  "window_min": 90,
  "todos": [],
- "updated": 1798639222818
+ "updated": 1798650456448
 }
