@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-30 18:07",
+ "updated": "2026-12-30 23:30",
  "active": [
   {
    "id": "yt-ret-2026-53",
    "level": "warn",
    "plat": "yt",
    "title": "YouTube: Zuschauer steigen früher aus",
-   "text": "Die letzten 5 Videos werden im Schnitt zu 12 % angesehen, die früheren zu 67 %.",
+   "text": "Die letzten 5 Videos werden im Schnitt zu 43 % angesehen, die früheren zu 67 %.",
    "todo": "Im Bericht unter „Hook und Watchtime“ nachsehen, wo die Kurve abfällt, und Claude Bescheid sagen, damit die nächsten Skripte dort straffer werden.",
    "since": "2026-12-29"
   },
@@ -15,7 +15,7 @@
    "level": "idea",
    "plat": "yt",
    "title": "YouTube: Viele steigen bei Sekunde 7 bis 11 aus",
-   "text": "Bei 7 von 8 Videos fällt die Zuschauerkurve an derselben Stelle am stärksten (10 bis 15 % der Länge). Oft ist das ein Übergang zwischen zwei Fakten.",
+   "text": "Bei 8 von 8 Videos fällt die Zuschauerkurve an derselben Stelle am stärksten (10 bis 15 % der Länge). Oft ist das ein Übergang zwischen zwei Fakten.",
    "todo": "Claude Bescheid sagen, dann bauen neue Skripte an dieser Stelle einen stärkeren Übergang ein (z. B. eine Frage oder „aber es wird noch schlimmer“).",
    "since": "2026-12-25"
   }
