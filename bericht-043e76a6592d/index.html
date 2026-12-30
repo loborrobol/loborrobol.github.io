@@ -82,6 +82,9 @@ th{color:var(--ink2);font-weight:500}
 #t-archive tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
 td a{color:var(--ink);text-decoration-color:var(--ink2)}
 .scroll{overflow-x:auto}
+.cols g[data-i]{cursor:pointer}.cols g[data-i]:focus-visible{outline:2px solid var(--acc)}.cols text.on{fill:var(--ink);font-weight:600}
+#t-days th,#t-days td{white-space:nowrap}#t-days tbody tr{cursor:pointer}#t-days tr[aria-current]{background:var(--card)}
+@media(max-width:600px){nav{width:100%}nav a{flex:1 1 auto;justify-content:center;padding:10px 6px;font-size:14px;white-space:nowrap}}
 .demo{display:inline-block;background:#ffb54722;color:var(--acc);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600;margin-top:12px}
 footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
 [hidden]{display:none!important}
@@ -97,6 +100,7 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
    <div class="brand">The Daily Scroll Stopper · Wochenbericht</div>
    <nav aria-label="Ansicht">
     <a href="#woche" id="nav-woche">Diese Woche</a>
+    <a href="#tag" id="nav-tag">Pro Tag</a>
     <a href="#langzeit" id="nav-langzeit">Langzeit</a>
     <a href="#archiv" id="nav-archiv">Archiv</a>
    </nav>
@@ -115,6 +119,11 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
     <button id="prev" aria-label="Vorherige Woche">‹</button>
     <select id="weeksel" aria-label="Woche wählen"></select>
     <button id="next" aria-label="Nächste Woche">›</button>
+   </div>
+   <div class="weekpick" id="daypick" hidden>
+    <button id="dprev" aria-label="Vorheriger Tag">‹</button>
+    <select id="daysel" aria-label="Tag wählen"></select>
+    <button id="dnext" aria-label="Nächster Tag">›</button>
    </div>
   </div>
   <div class="kpis" id="kpis"></div>
@@ -206,6 +215,27 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
   </section>
  </div>
 
+ <div id="view-tag" hidden>
+  <section>
+   <div class="panel">
+    <h2>Aufrufe pro Tag</h2>
+    <p class="note" id="days-note"></p>
+    <div class="legend" data-pl></div>
+    <div class="chart cols" id="c-days"></div>
+   </div>
+  </section>
+  <section>
+   <h2 id="dayvid-h">Videos von diesem Tag</h2>
+   <p class="note">Aufrufe, die diese Videos bis heute insgesamt gesammelt haben.</p>
+   <div class="scroll"><table class="stack" id="t-dayvids"></table></div>
+  </section>
+  <section>
+   <h2>Alle Tage</h2>
+   <p class="note">Aufrufe an diesem Tag, von allen Videos zusammen. „Vortag“ und „Vorwoche“ zeigen den Unterschied zum Tag davor und zum gleichen Wochentag der letzten Woche. Tippe auf einen Tag, um ihn oben zu öffnen.</p>
+   <div class="scroll"><table id="t-days"></table></div>
+  </section>
+ </div>
+
  <div id="view-langzeit" hidden>
   <section id="money-sec" hidden>
    <h2>Weg zur Monetarisierung</h2>
@@ -253,7 +283,7 @@ footer{padding:24px 0 40px;color:var(--ink2);font-size:14px}
 <div class="tip" id="tip"></div>
 
 <!-- Die Pipeline schreibt echte Zahlen in data.js (window.REPORT_DATA). Fehlt die Datei, zeigt die Seite Beispieldaten. -->
-<script src="data.js?v=202612292330"></script>
+<script src="data.js?v=202612302330"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -338,7 +368,7 @@ const hideTip=()=>tip.style.opacity=0;
 
 function lineChart(host,labels,series,fmtY=fmt,tipLabel=l=>l){
  host.innerHTML='<svg role="img"></svg>';const svg=host.firstChild;
- svg.setAttribute('aria-label',series.map(s=>s.name+': '+s.data.map(fmtY).join(', ')).join('; '));
+ svg.setAttribute('aria-label',series.map(s=>s.name+': '+s.data.map(v=>v==null?'–':fmtY(v)).join(', ')).join('; '));
  const draw=()=>{
   const w=svg.clientWidth,h=240,p={l:46,r:12,t:10,b:26},iw=w-p.l-p.r,ih=h-p.t-p.b;
   if(iw<=0)return; // versteckt, wird beim Einblenden neu gezeichnet
@@ -350,14 +380,14 @@ function lineChart(host,labels,series,fmtY=fmt,tipLabel=l=>l){
   const every=Math.ceil(labels.length/(iw/56));
   labels.forEach((l,i)=>{if(i%every===0||i===labels.length-1&&labels.length<10)g+=`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${esc(l)}</text>`});
   for(const s of series)g+=`<path d="${s.data.map((v,i)=>v==null?'':(i&&s.data[i-1]!=null?'L':'M')+X(i)+' '+Y(v)).join('')}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round"/>`;
-  for(const s of series){const i=s.data.length-1;if(s.data[i]!=null)g+=`<circle cx="${X(i)}" cy="${Y(s.data[i])}" r="4" fill="${s.color}" stroke="#12152a" stroke-width="2"/>`}
+  for(const s of series){let i=s.data.length-1;while(i>0&&s.data[i]==null)i--;if(s.data[i]!=null)g+=`<circle cx="${X(i)}" cy="${Y(s.data[i])}" r="4" fill="${s.color}" stroke="#12152a" stroke-width="2"/>`}
   g+=`<line id="xh" y1="${p.t}" y2="${p.t+ih}" stroke="#a3a8c8" stroke-dasharray="3 3" opacity="0"/><g id="dots"></g><rect x="${p.l}" y="0" width="${iw}" height="${h}" fill="transparent"/>`;
   svg.innerHTML=g;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
   const xh=svg.querySelector('#xh'),dots=svg.querySelector('#dots');
   const move=e=>{const bx=svg.getBoundingClientRect(),mx=(e.touches?e.touches[0].clientX:e.clientX)-bx.left;const i=Math.max(0,Math.min(labels.length-1,Math.round((mx-p.l)/iw*(labels.length-1))));
    xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('opacity',1);
    dots.innerHTML=series.filter(s=>s.data[i]!=null).map(s=>`<circle cx="${X(i)}" cy="${Y(s.data[i])}" r="5" fill="${s.color}" stroke="#12152a" stroke-width="2"/>`).join('');
-   showTip(host,X(i),p.t,`<b>${esc(tipLabel(labels[i],i))}</b><br>`+series.map(s=>`<span style="color:${s.color}">●</span> ${esc(s.name)}: <b>${esc(fmtY(s.data[i]))}</b>`).join('<br>'))};
+   showTip(host,X(i),p.t,`<b>${esc(tipLabel(labels[i],i))}</b><br>`+series.map(s=>`<span style="color:${s.color}">●</span> ${esc(s.name)}: <b>${esc(s.data[i]==null?'–':fmtY(s.data[i]))}</b>`).join('<br>'))};
   svg.onpointermove=move;svg.onpointerleave=()=>{xh.setAttribute('opacity',0);dots.innerHTML='';hideTip()};
  };
  draw();host._ro?.disconnect();host._ro=new ResizeObserver(draw);host._ro.observe(svg);
@@ -409,8 +439,24 @@ function topicAvg(vs){
 const topicBar=(r,hl,withN)=>({label:`${r.k}${withN?` (${vid(r.n)}${r.hits?`, ${r.hits} ${r.hits===1?'Hit':'Hits'}`:''})`:r.hits?` (${r.hits} ${r.hits===1?'Hit':'Hits'})`:''}${r.miss.length?' *':''}`,value:fmt(r.v)+(fmt(r.mean)!==fmt(r.v)?` · Ø ${fmt(r.mean)}`:''),tip:r.tip,parts:[{v:r.v,c:hl?'var(--acc)':'#6f76a8'}]});
 const cell=(k,f)=>v=>isOn(v,k)?f(v):pend(v,k)?'folgt':'–';
 
+/* ---------- Tage ---------- */
+// Stand der Zahlen: "TT.MM.JJJJ HH:MM". Ein Tag gilt ab 23 Uhr als vollständig (die tägliche Aktualisierung läuft 23:30).
+const UPD=/^(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)/.exec(DATA.updated||'');
+const updDay=UPD?`${UPD[3]}-${UPD[2]}-${UPD[1]}`:'9999',updFull=!UPD||+UPD[4]>=23;
+const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],wd=s=>WD[new Date(s).getUTCDay()];
+const dayDone=d=>d.date<updDay||d.date===updDay&&updFull;
+const DAYS=W.flatMap(w=>w.daily.map((d,i)=>({...d,w,i}))).filter(d=>d.date<=updDay);
+while(DAYS.length>1&&!sum(KEYS,k=>DAYS[0][k]))DAYS.shift(); // Tage vor dem Start
+const dv=d=>sum(ks(),k=>d[k]||0);
+const dayBack=(i,n)=>{const t=new Date(DAYS[i].date);t.setUTCDate(t.getUTCDate()-n);const s=t.toISOString().slice(0,10);return DAYS.find(d=>d.date===s)};
+// Läuft die Woche noch, zählen beim Vergleich nur die fertigen Tage, und zwar dieselben Wochentage in beiden Wochen.
+// null = Woche komplett. Sonntag ab 18 Uhr gilt als komplett (Bericht kommt um 19 Uhr).
+const runDays=w=>w.end<updDay||w.end===updDay&&(!UPD||+UPD[4]>=18)?null:w.daily.filter(dayDone).length;
+const upTo=(w,n,f)=>sum(w.daily.slice(0,n),f);
+
 /* ---------- Ansichten ---------- */
-let cur=W.length-1;
+let cur=W.length-1,day=DAYS.length-1;
+const chg=(a,b,txt)=>{if(!b)return'';const d=(a-b)/b*100,c=Math.abs(d)<1?'flat':d>0?'up':'down';return`<span class="${c}">${d>0?'▲':d<0?'▼':'■'} ${Math.abs(Math.round(d))} % ${txt}</span>`};
 const delta=(a,b)=>{if(b==null||!b)return'<span class="flat">erste Woche</span>';const d=(a-b)/b*100;const c=Math.abs(d)<1?'flat':d>0?'up':'down';return`<span class="${c}">${d>0?'▲':d<0?'▼':'■'} ${Math.abs(Math.round(d))} % zur Vorwoche</span>`};
 const kpiHtml=a=>a.map(([l,v,d])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${esc(v)}</div>${d?`<div class="d">${d}</div>`:''}</div>`).join('');
 
@@ -426,13 +472,20 @@ function renderWeek(){
  renderAlerts();
  const views=wv(w),pviews=p?wv(p):null,nf=fo(w)-fo(p),pnf=p?fo(p)-fo(W[cur-2]):null;
  const best=[...w.videos].sort((a,b)=>vv(b)-vv(a));
- $('headline').textContent=p&&(pviews||!LATE.includes(plat))?`${fmt(views)} Aufrufe${onP()}, ${views>=pviews?'mehr':'weniger'} als letzte Woche`:`${fmt(views)} Aufrufe${onP()} in der ersten Woche`;
+ // laufende Woche: fairer Vergleich mit denselben Tagen der Vorwoche
+ const n=p?runDays(w):null,run=n!=null,sd=i=>WD[(i+1)%7].slice(0,2),span=n?n>1?`${sd(0)}–${sd(n-1)}`:sd(0):'';
+ const cv=n?upTo(w,n,dv):views,cp=n?upTo(p,n,dv):pviews;
+ const wait='<span class="flat">Woche läuft noch</span>';
+ const vd=!run?delta(views,pviews):!n?'<span class="flat">Vergleich ab morgen</span>':cp?chg(cv,cp,`zu ${span} letzte Woche`):'<span class="flat">kein Vergleich möglich</span>';
+ const fEnd=(x,m)=>{const d=x&&x.daily[m-1];return d&&d.yt_f!=null?sum(ks(),k=>d[k+'_f']||0):null};
+ const f1=n?fEnd(w,n):null,f0=n?fEnd(p,n):null,fd=!run?p?delta(nf,pnf):'<span class="flat">erste Woche</span>':f1!=null&&f0!=null&&W[cur-2]&&f0-fo(W[cur-2])>0?chg(f1-fo(p),f0-fo(W[cur-2]),`zu ${span} letzte Woche`):wait;
+ $('headline').textContent=run?`${fmt(views)} Aufrufe${onP()} bisher`+(n&&cp?`, ${cv>=cp?'mehr':'weniger'} als letzte Woche um diese Zeit`:''):p&&(pviews||!LATE.includes(plat))?`${fmt(views)} Aufrufe${onP()}, ${views>=pviews?'mehr':'weniger'} als letzte Woche`:`${fmt(views)} Aufrufe${onP()} in der ersten Woche`;
  const nY=onK(w.videos,'yt').length,nP=posted(w.videos).length;
- $('lede').textContent=`${w.id}, ${dd(w.start)} bis ${dd(w.end)} · ${vid(nP)}${onP()} gepostet${plat==='all'&&nY<nP?`, ${nY} davon auch auf YouTube`:''}.`+(LATE.includes(plat)?' Buffer holt diese Zahlen einmal pro Tag, bei neuen Beiträgen dauert es bis zu 24 Stunden.':'')+(best[0]&&vv(best[0])?` Bestes Video${onP()}: „${best[0].title}“ mit ${fmt(vv(best[0]))} Aufrufen.`:'');
+ $('lede').textContent=`${w.id}, ${dd(w.start)} bis ${dd(w.end)} · ${vid(nP)}${onP()} gepostet${plat==='all'&&nY<nP?`, ${nY} davon auch auf YouTube`:''}.`+(n&&cp?` ${n>1?`${WD[1]} bis ${WD[n%7]}`:WD[1]}: ${fmt(cv)} Aufrufe, letzte Woche ${n>1?'an denselben Tagen':'am selben Tag'} ${fmt(cp)}.`:'')+(LATE.includes(plat)?' Buffer holt diese Zahlen einmal pro Tag, bei neuen Beiträgen dauert es bis zu 24 Stunden.':'')+(best[0]&&vv(best[0])?` Bestes Video${onP()}: „${best[0].title}“ mit ${fmt(vv(best[0]))} Aufrufen.`:'');
  const likes=sum(w.videos,v=>vm(v,'likes')),plikes=p?sum(p.videos,v=>vm(v,'likes')):null;
- const third=plat!=='all'&&plat!=='yt'?['Shares',fmt(sum(w.videos,v=>vm(v,'shares'))),delta(sum(w.videos,v=>vm(v,'shares')),p?sum(p.videos,v=>vm(v,'shares')):null)]
-  :[plat==='all'?'Zuschauerbindung (YouTube)':'Zuschauerbindung',pct(t.ret),pt&&t.ret!=null&&pt.ret!=null?`<span class="${t.ret>=pt.ret?'up':'down'}">${t.ret>=pt.ret?'▲':'▼'} ${Math.abs(Math.round(t.ret-pt.ret))} Punkte</span>`:'<span class="flat">erste Woche</span>'];
- $('kpis').innerHTML=kpiHtml([['Aufrufe',fmt(views),delta(views,pviews)],LATE.includes(plat)?['Reichweite',fmt(sum(w.videos,v=>v[plat].reach||0)),'']:[plat==='yt'?'Neue Abonnenten':plat==='all'?'Neue Follower (YouTube, TikTok)':'Neue Follower',fmt(nf),p?delta(nf,pnf):'<span class="flat">erste Woche</span>'],third,['Likes',fmt(likes),delta(likes,plikes)]]);
+ const third=plat!=='all'&&plat!=='yt'?['Shares',fmt(sum(w.videos,v=>vm(v,'shares'))),run?wait:delta(sum(w.videos,v=>vm(v,'shares')),p?sum(p.videos,v=>vm(v,'shares')):null)]
+  :[plat==='all'?'Zuschauerbindung (YouTube)':'Zuschauerbindung',pct(t.ret),run?wait:pt&&t.ret!=null&&pt.ret!=null?`<span class="${t.ret>=pt.ret?'up':'down'}">${t.ret>=pt.ret?'▲':'▼'} ${Math.abs(Math.round(t.ret-pt.ret))} Punkte</span>`:'<span class="flat">erste Woche</span>'];
+ $('kpis').innerHTML=kpiHtml([['Aufrufe',fmt(views),vd],LATE.includes(plat)?['Reichweite',fmt(sum(w.videos,v=>v[plat].reach||0)),'']:[plat==='yt'?'Neue Abonnenten':plat==='all'?'Neue Follower (YouTube, TikTok)':'Neue Follower',fmt(nf),fd],third,['Likes',fmt(likes),run?wait:delta(likes,plikes)]]);
  $('findings').innerHTML=(w.findings||[]).map(f=>`<div class="find"><div class="k">${esc(f.k)}</div>${esc(f.t)}</div>`).join('');
  $('changes').innerHTML=(w.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('');
  renderCompare(w,p);
@@ -450,7 +503,7 @@ function renderWeek(){
    ms.map(([l,k,f])=>{const mx=Math.max(...e.variants.map(v=>v[k]||0))||1;return `<div><div class="abl">${l}</div>`+e.variants.map((v,i)=>`<div class="ab"><i style="width:${(v[k]||0)/mx*78}%;background:${i?'#6f76a8':'var(--acc)'}"></i><span>${esc(f(v[k]))}</span></div>`).join('')+'</div>'}).join('')+
    `</div><p class="find" style="margin-top:14px">${esc(e.verdict)}</p></div>`}).join('');
  const days=['So','Mo','Di','Mi','Do','Fr','Sa'];
- lineChart($('c-daily'),w.daily.map(d=>days[new Date(d.date).getUTCDay()]),ks().map(k=>({...SER[k],data:w.daily.map(d=>d[k])})),fmt,(l,i)=>`${l}, ${dd(w.daily[i].date)}`);
+ lineChart($('c-daily'),w.daily.map(d=>days[new Date(d.date).getUTCDay()]),ks().map(k=>({...SER[k],data:w.daily.map(d=>d.date<=updDay?d[k]:null)})),fmt,(l,i)=>`${l}, ${dd(w.daily[i].date)}`);
  bars($('c-top'),best.slice(0,5).map(v=>({label:v.title,value:fmt(vv(v)),tip:ks().filter(k=>isOn(v,k)).map(k=>`${PL[k]} ${fmt(v[k].views)}`).join(' · '),parts:ks().map(k=>({v:v[k].views,c:SER[k].color}))})));
  $('topic-note').textContent=(plat==='all'?'Median der Aufrufe pro Video dieser Woche: die Mediane der Plattformen zusammengezählt, jeweils nur Videos, die dort liefen, dahinter der Durchschnitt (Ø). Lief ein Thema auf einer Plattform nicht, zählt dort der Wert aller Videos (mit * markiert). Instagram und Facebook zählen ab 3 Videos mit.'
   :`Median der Aufrufe pro Video dieser Woche${on()}, nur Videos, die dort liefen, dahinter der Durchschnitt (Ø).`)+' Hit = mehr als das Dreifache des Medians. Videos vom Wochenende hatten noch wenig Zeit.';
@@ -519,16 +572,62 @@ function renderCompare(w,p){
  $('cmp-lede').textContent=txt||'Noch keine Aufrufe zum Vergleichen.';
 }
 
+// Säulen pro Tag, gestapelt nach Plattform; Antippen wählt den Tag
+function dayChart(host,from,to){
+ host.innerHTML='<svg role="group" aria-label="Aufrufe pro Tag, Zahlen auch in der Tabelle unten"></svg>';const svg=host.firstChild,D=DAYS.slice(from,to);
+ const draw=()=>{
+  const w=svg.clientWidth,h=240,p={l:46,r:4,t:22,b:40},iw=w-p.l-p.r,ih=h-p.t-p.b;if(iw<=0)return;
+  const max=Math.max(...D.map(dv))*1.05||4,step=10**Math.floor(Math.log10(max/4)),tick=[1,2,2.5,5,10].map(m=>m*step).find(t=>max/t<=5);
+  const slot=iw/D.length,bw=Math.min(34,slot*.7),Y=v=>p.t+ih-v/max*ih;let g='';
+  for(let v=0;v<=max;v+=tick)g+=`<line x1="${p.l}" x2="${w-p.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a2f52"/><text x="${p.l-8}" y="${Y(v)+4}" text-anchor="end">${esc(fmt(v))}</text>`;
+  D.forEach((d,j)=>{const i=from+j,x=p.l+slot*j+(slot-bw)/2,sel=i===day,parts=ks().filter(k=>d[k]>0);let y=Y(0),b='';
+   parts.forEach((k,q)=>{const hh=d[k]/max*ih,top=q===parts.length-1,H=Math.max(1,hh-(top?0:2)),r=top?Math.min(4,H,bw/2):0;y-=hh;const t=y+hh-H-(top?0:0);
+    b+=`<path d="M${x} ${t+H}V${t+r}q0 ${-r} ${r} ${-r}H${x+bw-r}q${r} 0 ${r} ${r}V${t+H}Z" fill="${SER[k].color}"/>`});
+   g+=`<g data-i="${i}" tabindex="0" role="button" aria-label="${esc(`${wd(d.date)} ${dd(d.date)}: ${fmt(dv(d))} Aufrufe`)}"${sel?' aria-pressed="true"':''}><rect x="${p.l+slot*j}" y="0" width="${slot}" height="${h}" rx="8" fill="${sel?'#ffffff14':'transparent'}"/>${b}${sel?`<text class="on" x="${x+bw/2}" y="${Math.max(12,y-6)}" text-anchor="middle">${esc(fmt(dv(d)))}</text>`:''}<text class="${sel?'on':''}" x="${x+bw/2}" y="${h-22}" text-anchor="middle">${wd(d.date).slice(0,2)}</text>${slot>=34||j%2===(D.length-1)%2?`<text class="${sel?'on':''}" x="${x+bw/2}" y="${h-6}" text-anchor="middle">${esc(dd(d.date))}</text>`:''}</g>`});
+  svg.innerHTML=g;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  svg.onpointermove=e=>{const t=e.target.closest('g[data-i]');if(!t||e.pointerType==='touch')return hideTip();const d=DAYS[t.dataset.i],b=svg.getBoundingClientRect();
+   showTip(host,e.clientX-b.left,p.t,`<b>${esc(`${wd(d.date)}, ${dd(d.date)}`)}</b><br>`+ks().map(k=>`<span style="color:${SER[k].color}">●</span> ${PL[k]}: <b>${esc(fmt(d[k]||0))}</b>`).join('<br>')+(ks().length>1?`<br>Zusammen: <b>${esc(fmt(dv(d)))}</b>`:''))};
+  svg.onpointerleave=hideTip;
+  svg.onclick=e=>{const t=e.target.closest('g[data-i]');if(t){day=+t.dataset.i;hideTip();renderDay()}};
+  svg.onkeydown=e=>{const t=e.target.closest('g[data-i]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();day=+t.dataset.i;renderDay();host.querySelector(`g[data-i="${day}"]`)?.focus()}};
+ };
+ draw();host._ro?.disconnect();host._ro=new ResizeObserver(draw);host._ro.observe(svg);
+}
+function renderDay(){
+ const d=DAYS[day],v=dv(d),y=DAYS[day-1],lw=dayBack(day,7),done=dayDone(d),name=wd(d.date),vids=d.w.videos.filter(x=>x.date===d.date);
+ const before=DAYS.slice(Math.max(0,day-7),day),av=before.length?sum(before,dv)/before.length:null;
+ $('headline').textContent=`${fmt(v)} Aufrufe${onP()} am ${name}, ${dd(d.date)}`;
+ $('lede').textContent=`So viele Aufrufe kamen an diesem Tag dazu, von allen Videos zusammen.`+(done?'':` Der Tag läuft noch, Stand ${UPD[4]}:${UPD[5]} Uhr.`)+(d.est?' Für diesen Tag gibt es nur geschätzte Zahlen, weil zu wenige Messungen vorliegen.':'')+(ks().some(k=>LATE.includes(k))?' Instagram und Facebook kommen einmal pro Tag von Buffer, ihre Aufrufe können deshalb erst am nächsten Tag auftauchen.':'');
+ const nd='<span class="flat">Tag läuft noch</span>',cmp=(b,t)=>!done?nd:b?chg(v,b,t):'';
+ const F=x=>x&&x.yt_f!=null?sum(ks(),k=>x[k+'_f']||0):null,fk=ks().some(hasFol)&&F(d)!=null&&F(y)!=null;
+ $('kpis').innerHTML=kpiHtml([['Aufrufe an diesem Tag',fmt(v),y?cmp(dv(y),'zum Vortag')||'<span class="flat">Vortag ohne Aufrufe</span>':'<span class="flat">erster Tag</span>'],
+  [`${name} letzte Woche`,lw?fmt(dv(lw)):'–',lw?cmp(dv(lw),'im Vergleich dazu'):'<span class="flat">noch keine Zahlen</span>'],
+  [before.length===7?'Schnitt der 7 Tage davor':'Schnitt der Tage davor',av==null?'–':fmt(av),cmp(av,'im Vergleich dazu')],
+  fk?[plat==='yt'?'Neue Abonnenten':'Neue Follower',fmt(F(d)-F(y)),'']:['Videos gepostet',String(posted(vids).length),'']]);
+ $('daysel').value=day;$('dprev').disabled=day===0;$('dnext').disabled=day===DAYS.length-1;
+ const to=Math.min(DAYS.length,Math.max(14,day+4)),from=Math.max(0,to-14);
+ $('days-note').textContent=`${dd(DAYS[from].date)} bis ${dd(DAYS[to-1].date)} Tippe auf eine Säule, um den Tag zu öffnen.`;
+ dayChart($('c-days'),from,to);
+ const PV=hasOrPendDay(vids);
+ $('dayvid-h').textContent=`Videos vom ${name}, ${dd(d.date)}`;
+ $('t-dayvids').innerHTML=PV.length?`<thead><tr><th>Video</th><th>Uhrzeit</th>${ks().map(k=>`<th>${PL[k]}</th>`).join('')}</tr></thead><tbody>`+PV.map(x=>{const u=LATE.includes(plat)?x[plat].url:x.url;return`<tr><td>${/^https:\/\//.test(u||'')?`<a href="${esc(u)}">${esc(x.title)}</a>`:esc(x.title)}</td><td>${esc(x.time||'')}</td>${ks().map(k=>`<td>${esc(cell(k,q=>fmt(q[k].views))(x))}</td>`).join('')}</tr>`}).join('')+'</tbody>':`<tbody><tr><td>An diesem Tag ging kein Video online.</td></tr></tbody>`;
+ const K=ks();
+ $('t-days').innerHTML=`<thead><tr><th>Tag</th>${K.length>1?'<th>Alle</th>':''}<th>Vortag</th><th>Vorwoche</th>${K.map(k=>`<th>${K.length>1?PL[k]:'Aufrufe'}</th>`).join('')}</tr></thead><tbody>`+
+  DAYS.map((x,i)=>{const a=DAYS[i-1],b=dayBack(i,7),c=q=>!dayDone(x)?'läuft noch':q&&chg(dv(x),dv(q),'')||'–';
+   return`<tr data-i="${i}" tabindex="0"${i===day?' aria-current="true"':''}><td>${wd(x.date).slice(0,2)}, ${esc(dd(x.date))}${x.est?' (geschätzt)':''}</td>${K.length>1?`<td><b>${fmt(dv(x))}</b></td>`:''}<td>${c(a)}</td><td>${c(b)}</td>${K.map(k=>`<td>${fmt(x[k]||0)}</td>`).join('')}</tr>`}).reverse().join('')+'</tbody>';
+}
+const hasOrPendDay=vs=>plat==='all'?vs:hasOrPend(vs,plat);
+
 function renderLong(){
  const L=W.map(w=>w.id),T=W.map(totals),last=W[W.length-1],nv=sum(W,w=>posted(w.videos).length);
  const wk=T.map(t=>sum(ks(),k=>t[k])),totalV=sum(wk,x=>x);
  $('headline').textContent=`${fmt(totalV)} Aufrufe${onP()} seit dem Start`;
- $('lede').textContent=W.length<2?`1 Woche, ${vid(nv)}. Ab der zweiten Woche siehst du hier den Verlauf.`:`${W.length} Wochen, ${vid(nv)}. Die Aufrufe pro Woche${onP()} sind von ${fmt(wk[0])} auf ${fmt(wk[wk.length-1])} ${wk[wk.length-1]>=wk[0]?'gestiegen':'gesunken'}.`;
+ $('lede').textContent=W.length<2?`1 Woche, ${vid(nv)}. Ab der zweiten Woche siehst du hier den Verlauf.`:`${W.length} Wochen, ${vid(nv)}. `+(wk.length-(runDays(last)!=null?1:0)<2?'':(e=>`Die Aufrufe pro Woche${onP()} sind von ${fmt(wk[0])} auf ${fmt(e)} ${e>=wk[0]?'gestiegen':'gesunken'}.`)(runDays(last)!=null?wk[wk.length-2]:wk[wk.length-1]))+(runDays(last)!=null?` ${last.id} läuft noch und zählt hier nicht mit.`:'');
  const allV=W.flatMap(w=>w.videos),pv=fmt(perVid(allV)),pvd=`<span class="flat">Ø ${fmt(perVid(allV,null,pmean))}</span>`;
  $('kpis').innerHTML=kpiHtml(plat==='all'?[['YouTube-Abonnenten',fmt(last.followers.yt)],['TikTok-Follower',fmt(last.followers.tt)],['Aufrufe pro Video (Median, alle Plattformen)',pv,pvd],['Videos gepostet',String(nv)]]
   :plat==='yt'?[['Abonnenten',fmt(last.followers.yt)],['Aufrufe gesamt',fmt(totalV)],['Aufrufe pro Video (Median)',pv,pvd],['Zuschauerbindung (Schnitt)',pct(avg(allV,v=>v.yt.retention))]]
   :[plat==='tt'?['Follower',fmt(last.followers.tt)]:['Reichweite gesamt',fmt(sum(allV,v=>v[plat].reach||0))],['Aufrufe gesamt',fmt(totalV)],['Aufrufe pro Video (Median)',pv,pvd],['Shares gesamt',fmt(sum(allV,v=>vm(v,'shares')))]]);
- lineChart($('c-weekly'),L,ks().map(k=>({...SER[k],data:T.map(t=>t[k])})));
+ lineChart($('c-weekly'),W.map((w,i)=>i===W.length-1&&runDays(w)!=null?w.id+'*':w.id),ks().map(k=>({...SER[k],data:T.map(t=>t[k])})),fmt,l=>l.endsWith('*')?l.slice(0,-1)+' (läuft noch)':l);
  const fk=ks().filter(hasFol);
  $('fol-note').textContent=ks().some(k=>!hasFol(k))?'Buffer liefert für Instagram und Facebook keine Follower-Zahlen.':'';
  $('fol-panel').hidden=!fk.length;if(fk.length)lineChart($('c-followers'),L,fk.map(k=>({...SER[k],data:W.map(w=>w.followers[k])})));
@@ -559,7 +658,7 @@ function renderArchive(){
  const retCol=plat==='all'||plat==='yt';
  $('t-archive').innerHTML=`<thead><tr><th>Woche</th><th>Zeitraum</th><th>Aufrufe</th>${LATE.includes(plat)?'':'<th>Neue Follower</th>'}${retCol?'<th>Bindung</th>':''}<th>Bestes Thema</th></tr></thead><tbody>`+
   W.map((w,i)=>{const t=totals(w),nf=fo(w)-fo(W[i-1]),bt=topicAvg(w.videos)[0]||{k:'–'};
-   return`<tr data-i="${i}" tabindex="0"><td>${esc(w.id)}</td><td>${esc(dd(w.start))}–${esc(dd(w.end))}</td><td>${fmt(wv(w))}</td>${LATE.includes(plat)?'':`<td>${fmt(nf)}</td>`}${retCol?`<td>${pct(t.ret)}</td>`:''}<td>${esc(bt.k)}</td></tr>`}).reverse().join('')+'</tbody>';
+   return`<tr data-i="${i}" tabindex="0"><td>${esc(w.id)}${i===W.length-1&&runDays(w)!=null?' (läuft noch)':''}</td><td>${esc(dd(w.start))}–${esc(dd(w.end))}</td><td>${fmt(wv(w))}</td>${LATE.includes(plat)?'':`<td>${fmt(nf)}</td>`}${retCol?`<td>${pct(t.ret)}</td>`:''}<td>${esc(bt.k)}</td></tr>`}).reverse().join('')+'</tbody>';
 }
 function setPlat(pl){
  plat=pl;try{localStorage.setItem('kv-plat',pl)}catch(e){}
@@ -573,14 +672,21 @@ $('weeksel').innerHTML=W.map((w,i)=>`<option value="${i}">${esc(w.id)} · ${esc(
 $('weeksel').onchange=e=>{cur=+e.target.value;renderWeek()};
 $('prev').onclick=()=>{if(cur>0){cur--;renderWeek()}};
 $('next').onclick=()=>{if(cur<W.length-1){cur++;renderWeek()}};
+$('daysel').innerHTML=DAYS.map((d,i)=>`<option value="${i}">${esc(wd(d.date))}, ${esc(dd(d.date))}</option>`).reverse().join('');
+$('daysel').onchange=e=>{day=+e.target.value;renderDay()};
+$('dprev').onclick=()=>{if(day>0){day--;renderDay()}};
+$('dnext').onclick=()=>{if(day<DAYS.length-1){day++;renderDay()}};
+const openDay=e=>{const tr=e.target.closest('tr[data-i]');if(tr){day=+tr.dataset.i;renderDay();scrollTo(0,0)}};
+$('t-days').addEventListener('click',openDay);
+$('t-days').addEventListener('keydown',e=>{if(e.key==='Enter')openDay(e)});
 const openRow=e=>{const tr=e.target.closest('tr[data-i]');if(tr){cur=+tr.dataset.i;location.hash='woche'}};
 $('t-archive').addEventListener('click',openRow);
 $('t-archive').addEventListener('keydown',e=>{if(e.key==='Enter')openRow(e)});
 function route(){
- const v=['woche','langzeit','archiv'].includes(location.hash.slice(1))?location.hash.slice(1):'woche';
- for(const k of['woche','langzeit','archiv']){$('view-'+k).hidden=k!==v;const a=$('nav-'+k);v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
- $('weekpick').hidden=v!=='woche';hideTip();
- ({woche:renderWeek,langzeit:renderLong,archiv:renderArchive})[v]();
+ const v=['woche','tag','langzeit','archiv'].includes(location.hash.slice(1))?location.hash.slice(1):'woche';
+ for(const k of['woche','tag','langzeit','archiv']){$('view-'+k).hidden=k!==v;const a=$('nav-'+k);v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+ $('weekpick').hidden=v!=='woche';$('daypick').hidden=v!=='tag';hideTip();
+ ({woche:renderWeek,tag:renderDay,langzeit:renderLong,archiv:renderArchive})[v]();
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 $('foot').textContent=DATA.demo?'Entwurf: Alle Zahlen sind Beispiele. Ab dem ersten Sonntag mit echten Daten füllt die Pipeline diese Seite selbst.':`Stand: ${DATA.updated||''}. Daten von YouTube Analytics, TikTok und Buffer (Instagram, Facebook).`;
