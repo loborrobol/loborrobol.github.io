@@ -39,18 +39,30 @@
   {
    "at": 1798981200000,
    "time": "14:00",
-   "title": "Space Myths Almost Everyone Believes",
-   "topic": "Weltraum-Mythen"
+   "title": "An Eclipse Once Stopped A War",
+   "topic": "Himmelsgeschichten"
   },
   {
    "at": 1799002800000,
    "time": "20:00",
-   "title": "An Eclipse Once Stopped A War",
-   "topic": "Himmelsgeschichten"
+   "title": "Space Myths Almost Everyone Believes",
+   "topic": "Weltraum-Mythen"
+  },
+  {
+   "at": 1799082000000,
+   "time": "18:00",
+   "title": "Secrets Of The Space Station",
+   "topic": "Weltall & du"
+  },
+  {
+   "at": 1799096400000,
+   "time": "22:00",
+   "title": "What If Earth Stopped Spinning?",
+   "topic": "Was wäre wenn"
   }
  ],
  "queue_left": 13,
  "window_min": 90,
  "todos": [],
- "updated": 1798657528460
+ "updated": 1798675894888
 }
