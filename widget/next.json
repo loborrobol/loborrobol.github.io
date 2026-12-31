@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1798725600000,
-   "time": "15:00",
-   "title": "What If The Moon Disappeared Tonight?",
-   "topic": "Was wäre wenn"
-  },
-  {
    "at": 1798750800000,
    "time": "22:00",
    "title": "Space Facts That Sound Fake (But Aren't)",
@@ -61,8 +55,8 @@
    "topic": "Was wäre wenn"
   }
  ],
- "queue_left": 13,
+ "queue_left": 12,
  "window_min": 90,
  "todos": [],
- "updated": 1798711402983
+ "updated": 1798726196310
 }
