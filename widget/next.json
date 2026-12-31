@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1798750800000,
-   "time": "22:00",
-   "title": "Space Facts That Sound Fake (But Aren't)",
-   "topic": "Weltraum-Mix"
-  },
-  {
    "at": 1798819200000,
    "time": "17:00",
    "title": "Why Orion And The Scorpion Never Meet",
@@ -55,8 +49,8 @@
    "topic": "Was wäre wenn"
   }
  ],
- "queue_left": 12,
+ "queue_left": 11,
  "window_min": 90,
  "todos": [],
- "updated": 1798740017428
+ "updated": 1798751293197
 }
