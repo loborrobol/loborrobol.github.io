@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-31 22:07",
+ "updated": "2026-12-31 23:30",
  "active": [
-  {
-   "id": "yt-stall-026-gravity-facts.json",
-   "level": "warn",
-   "plat": "yt",
-   "title": "YouTube: Ein neues Video bekommt kaum Aufrufe",
-   "text": "„Gravity Is Way Weirder Than You Think“ hat nach 26 Stunden 65 Aufrufe. Frühere Videos hatten zu diesem Zeitpunkt etwa 825.",
-   "todo": "In YouTube Studio bei den Videos nachsehen: öffentlich? Hinweis auf Einschränkung oder Urheberrecht? Ist alles in Ordnung, Claude Bescheid sagen, dann ändern wir Hooks oder Upload-Menge.",
-   "since": "2026-12-31"
-  },
   {
    "id": "yt-dropoff-2",
    "level": "idea",
