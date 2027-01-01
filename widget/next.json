@@ -1,12 +1,6 @@
 {
  "slots": [
   {
-   "at": 1798819200000,
-   "time": "17:00",
-   "title": "Why Orion And The Scorpion Never Meet",
-   "topic": "Himmelsgeschichten"
-  },
-  {
    "at": 1798833600000,
    "time": "21:00",
    "title": "How High Could You Jump On Other Worlds?",
@@ -61,7 +55,7 @@
    "topic": "Weltraum-Geschichten"
   }
  ],
- "queue_left": 11,
+ "queue_left": 10,
  "window_min": 90,
  "todos": [
   {
@@ -73,5 +67,5 @@
    "url": "https://studio.youtube.com/channel/UCbNwoY2AoLJ3YMjpLxN640A/comments/inbox"
   }
  ],
- "updated": 1798815615902
+ "updated": 1798819813874
 }
