@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-31 23:30",
+ "updated": "2027-01-01 17:09",
  "active": [
   {
    "id": "yt-dropoff-2",
    "level": "idea",
    "plat": "yt",
    "title": "YouTube: Viele steigen bei Sekunde 7 bis 11 aus",
-   "text": "Bei 8 von 8 Videos fällt die Zuschauerkurve an derselben Stelle am stärksten (10 bis 15 % der Länge). Oft ist das ein Übergang zwischen zwei Fakten.",
+   "text": "Bei 7 von 8 Videos fällt die Zuschauerkurve an derselben Stelle am stärksten (10 bis 15 % der Länge). Oft ist das ein Übergang zwischen zwei Fakten.",
    "todo": "Claude Bescheid sagen, dann bauen neue Skripte an dieser Stelle einen stärkeren Übergang ein (z. B. eine Frage oder „aber es wird noch schlimmer“).",
    "since": "2026-12-25"
   }
