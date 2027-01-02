@@ -47,6 +47,18 @@
    "time": "21:00",
    "title": "Things That Really Happened In Space",
    "topic": "Weltraum-Geschichten"
+  },
+  {
+   "at": 1799251200000,
+   "time": "17:00",
+   "title": "The Ancient Computer That Predicted Eclipses",
+   "topic": "Himmelsgeschichten"
+  },
+  {
+   "at": 1799272800000,
+   "time": "23:00",
+   "title": null,
+   "topic": null
   }
  ],
  "queue_left": 9,
@@ -61,5 +73,5 @@
    "url": "https://studio.youtube.com/channel/UCbNwoY2AoLJ3YMjpLxN640A/comments/inbox"
   }
  ],
- "updated": 1798833914455
+ "updated": 1798869828595
 }
